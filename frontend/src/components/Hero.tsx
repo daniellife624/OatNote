@@ -46,8 +46,8 @@ export default function Hero() {
 
           <dl className="mt-10 grid grid-cols-3 gap-3">
             {specs.map((s) => (
-              <div key={s.value} className="rounded-2xl bg-white/70 p-4 shadow-sm">
-                <dt className="text-2xl font-black sm:text-3xl">{s.value}</dt>
+              <div key={s.value} className="rounded-2xl bg-white/70 p-3 shadow-sm sm:p-4">
+                <dt className="text-xl font-black whitespace-nowrap sm:text-3xl">{s.value}</dt>
                 <dd className="mt-1 text-xs leading-snug text-ink-soft sm:text-sm">{s.label}</dd>
               </div>
             ))}

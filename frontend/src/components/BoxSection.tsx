@@ -5,15 +5,15 @@ import { Reveal, Section } from './ui'
 
 function BagsVisual() {
   return (
-    <div className="flex items-end justify-center gap-4">
+    <div className="flex items-end justify-center gap-3 sm:gap-4">
       {bases.map((b, i) => (
         <div
           key={b.key}
-          className={`animate-float relative h-36 w-24 rounded-t-lg rounded-b-2xl ${baseColor[b.key].bg} shadow-lg`}
+          className={`animate-float relative aspect-[2/3] max-w-24 min-w-0 flex-1 rounded-t-lg rounded-b-2xl ${baseColor[b.key].bg} shadow-lg`}
           style={{ animationDelay: `${i * 0.3}s` }}
           title={b.name}
         >
-          <div className="absolute inset-x-0 top-2 mx-auto h-1 w-16 rounded bg-white/40" />
+          <div className="absolute inset-x-3 top-2 h-1 rounded bg-white/40" />
           <div className="absolute inset-x-2 top-10 rounded bg-white p-1.5 font-mono text-[9px] leading-tight text-ink">
             <p className="font-bold">{b.name}</p>
             <p>＋ 2 配料</p>
