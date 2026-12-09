@@ -52,4 +52,18 @@ npm run dev
 
 3. 依 Railway 顯示的 CNAME 記錄到你的 DNS 服務商設定。
 
-> ⚠️ 沒有資料庫：後端資料存在記憶體，每次重新部署或重啟都會清空。
+## 改內容
+
+- **網站文案**：全部在 [`frontend/src/content.ts`](frontend/src/content.ts)，改文字只要動這個檔案。
+- **配對規則**（配料、過敏原、風味相容分數）：在 [`backend/app/routers/pairing.py`](backend/app/routers/pairing.py)。目前是網站示意資料，請依實際產品調整。
+- **頁面區塊**：每個區塊是 `frontend/src/components/` 底下的一個元件，順序在 `App.tsx`。
+
+## API
+
+| 方法 | 路徑 | 說明 |
+|---|---|---|
+| GET | `/api/health` | 健康檢查 |
+| GET | `/api/catalog` | 基底、配料、可排除的過敏原 |
+| POST | `/api/pairing` | 依基底、4–6 種配料與忌口，配出 4–5 種組合（共 20 包） |
+
+後端不儲存任何資料，不需要資料庫。

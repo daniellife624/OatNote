@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+
+  --color-oat-50: #fbf7f0;
+  --color-oat-100: #f5ecdd;
+  --color-oat-200: #eadbc3;
+  --color-oat-300: #d9c29f;
+  --color-ink: #3a2e28;
+  --color-ink-soft: #6b5a50;
+
+  /* 三色袋：已用 dataviz 驗證工具確認色盲可辨 */
+  --color-protein: #e0664a;
+  --color-fiber: #2b7fb8;
+  --color-classic: #b8860b;
+
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-shake: shake 0.5s ease-in-out;
+  --animate-print: print 0.6s ease-out;
+  --animate-pop: pop 0.35s ease-out;
+  --animate-drop: drop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes drop {
+    from { transform: translateY(-18px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-3deg); }
+    40% { transform: rotate(3deg); }
+    60% { transform: rotate(-2deg); }
+    80% { transform: rotate(2deg); }
+  }
+  @keyframes print {
+    from { transform: translateY(-24px); opacity: 0; clip-path: inset(0 0 100% 0); }
+    to { transform: translateY(0); opacity: 1; clip-path: inset(0 0 0 0); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    70% { transform: scale(1.08); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-oat-50 font-sans text-ink antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
