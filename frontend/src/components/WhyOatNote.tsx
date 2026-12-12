@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { marketInsights, marketSources, marketStats, painPoints } from '../content'
-import { useCountUp } from '../hooks/useCountUp'
-import { useInView } from '../hooks/useInView'
+import { painPoints } from '../content'
 import { Illus, UiIcon } from './icons'
+import MarketPanel from './MarketPanel'
 import { Reveal, Section } from './ui'
 
 function PainCard({ p, index }: { p: (typeof painPoints)[number]; index: number }) {
@@ -38,23 +37,7 @@ function PainCard({ p, index }: { p: (typeof painPoints)[number]; index: number 
   )
 }
 
-function Stat({ s, start, index }: { s: (typeof marketStats)[number]; start: boolean; index: number }) {
-  const v = useCountUp(s.value, start, 1200 + index * 200)
-  return (
-    <div className="rounded-3xl bg-white/10 p-5">
-      <p className="font-display text-4xl font-extrabold tabular-nums sm:text-5xl">
-        {s.prefix}
-        {v.toLocaleString('zh-TW', { minimumFractionDigits: s.decimals, maximumFractionDigits: s.decimals })}
-        <span className="text-2xl sm:text-3xl">{s.suffix}</span>
-      </p>
-      <p className="mt-2 text-sm font-bold">{s.label}</p>
-      <p className="mt-1 text-xs text-oat-300">{s.note}</p>
-    </div>
-  )
-}
-
 export default function WhyOatNote() {
-  const { ref, inView } = useInView<HTMLDivElement>()
   return (
     <Section
       id="why"
@@ -68,26 +51,7 @@ export default function WhyOatNote() {
         ))}
       </div>
 
-      <Reveal className="mt-16">
-        <div ref={ref} className="grain overflow-hidden rounded-[2rem] bg-ink p-6 text-oat-50 sm:p-10">
-          <p className="font-display text-sm font-semibold tracking-[0.25em] text-oat-300">WHY NOW</p>
-          <h3 className="mt-2 text-2xl font-black sm:text-3xl">台灣千億市場裡，一個還沒被填滿的缺口</h3>
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {marketStats.map((s, i) => (
-              <Stat key={s.label} s={s} start={inView} index={i} />
-            ))}
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {marketInsights.map((m) => (
-              <div key={m.title} className="border-l-2 border-accent pl-4">
-                <p className="font-bold">{m.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-oat-200">{m.desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-8 text-xs leading-relaxed text-oat-300">{marketSources}</p>
-        </div>
-      </Reveal>
+      <MarketPanel />
     </Section>
   )
 }

@@ -36,7 +36,8 @@ frontend/
       Header.tsx / BackToTop.tsx / StickerMarquee.tsx
       DeviceShowcase.tsx  #devices   頁面最上方：筆電/平板/手機三台裝置，iframe 以真實寬度（1440/768/390）載入 /?embed=1 再縮放
       Hero.tsx            #top       標語、產品照＋視差貼紙、數字卡
-      WhyOatNote.tsx      #why       4 張痛點翻牌 + 市場數據 count-up
+      WhyOatNote.tsx      #why       4 張痛點翻牌 + MarketPanel
+      MarketPanel.tsx                WHY NOW 四張互動圖卡：市場組成長條、纖維缺口（可補一包高纖）、減重 10 人圖、留存率對目標＋4 個趨勢
       Personas.tsx        #who       A/B/C 三客群 tabs
       Bases.tsx           #bases     三色袋點選 + 營養比一比長條圖
       Flavors.tsx         #flavors   風味貼紙牆（最佳拍檔/避雷）＋ 10×10 避雷配對矩陣（讀後端 catalog）
@@ -106,6 +107,7 @@ backend/
 | 2026-12-12 | 頁面最上方新增 RWD 展示列（筆電/平板/手機 iframe 即時載入首頁），桌機可在裝置內捲動 |
 | 2026-12-12 | 裝置展示改細邊框＋鋁框、整列壓扁（筆電 16:9、平板/手機視窗變矮）、文案改投資人導向；裝盒示意與小袋子提高對比；頁尾移除兩行說明 |
 | 2026-12-12 | 依企劃書修正：拿掉「在地風味」說法（蔓越莓非台灣產）；移除 Tone of Voice 區塊與 LINE 推播示意（改成折扣碼＋輕體驗盒優惠卡）；小袋子重畫成大袋同款縮小版 |
+| 2026-12-12 | WHY NOW 市場區塊改成四張互動圖卡（MarketPanel.tsx），深色底配色（珊瑚 #d9734d／青綠 #3fa585／薰衣草 #a77fd0）已用 dataviz validator 驗證 |
 
 ## 待辦 / 尚未做
 

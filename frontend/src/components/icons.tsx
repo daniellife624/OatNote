@@ -388,6 +388,12 @@ const UI = {
     </>
   ),
   dumbbell: <path d="M6 8v8M18 8v8M3.5 10.5v3M20.5 10.5v3M6 12h12" />,
+  person: (
+    <>
+      <circle cx="12" cy="6.8" r="3.3" />
+      <path d="M5 21v-1.5a7 7 0 0 1 14 0V21" />
+    </>
+  ),
   laptop: (
     <>
       <rect x="4.5" y="5" width="15" height="10" rx="1.5" />

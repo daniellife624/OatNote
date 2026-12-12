@@ -70,46 +70,48 @@ export const painPoints = [
 ]
 
 // ── 市場數據（count-up 數字） ─────────────────────────────────
-export const marketStats = [
-  {
-    value: 1000,
-    prefix: '',
-    suffix: ' 億+',
-    decimals: 0,
-    label: '台灣零食、穀片與機能食品合計規模（元）',
-    note: '每年穩定成長 4–6%',
+// 市場數據（WHY NOW 區塊的四張圖卡），數字皆出自企劃書〈當前市場趨勢〉
+export const market = {
+  size: {
+    total: '1,000 億+',
+    caption: '台灣零食、穀片與機能食品合計規模（元）',
+    // 年度不同，僅作量級估算（零食、穀片為 2025 年；機能食品為 2021 年產值）
+    parts: [
+      { label: '機能性食品', value: 951, growth: '2012–21 年 CAGR 4.1%' },
+      { label: '零食', value: 310, growth: '2019–25 年 CAGR 6.1%' },
+      { label: '早餐穀片', value: 90, growth: '2019–25 年 CAGR 5.2%' },
+    ],
+    note: '年度不同，僅作量級估算',
   },
-  {
-    value: 14.2,
-    prefix: '',
-    suffix: 'g',
-    decimals: 1,
-    label: '19–44 歲每日膳食纖維平均攝取',
-    note: '只有建議量的五成左右',
+  fiber: {
+    actual: 14.2,
+    target: 26,
+    boost: 8.5,
+    caption: '19–44 歲每日膳食纖維平均攝取（g）',
+    note: '只有「稍低活動量」建議量的 55%',
+    boostLabel: '加一包高纖順暢脆',
   },
-  {
-    value: 42.2,
-    prefix: '',
-    suffix: '%',
-    decimals: 1,
-    label: '19–44 歲過去半年嘗試減重',
-    note: '其中逾八成靠飲食控制',
+  diet: {
+    caption: '過去半年嘗試減重的比例',
+    groups: [
+      { key: 'all', label: '19–44 歲', value: 42.2 },
+      { key: 'female', label: '其中女性', value: 47.8 },
+    ],
+    note: '逾八成靠「飲食控制」，以少甜食、減澱粉為主',
   },
-  {
-    value: 27,
-    prefix: '',
-    suffix: '%',
-    decimals: 0,
-    label: '食品訂閱制的年度留存率',
-    note: '所以我們用回饋閉環，讓你越吃越對味',
+  retention: {
+    actual: 27,
+    goal: [35, 40] as [number, number],
+    caption: '食品訂閱制的年度留存率',
+    note: '我們用「下期即時調包數＋次季微調配方」的回饋閉環，目標拉到 35–40%',
   },
-]
+}
 
 export const marketInsights = [
-  { title: '蛋白質成顯學', desc: '超商高蛋白商品連續 3 年營收破 10 億元，「蛋白質克數」已經是選購的第一眼。' },
-  { title: '早午餐都在外面', desc: '19–44 歲早、午餐外食比例分別達 65.9% 與 69.3%，不吃早餐的比例也最高。' },
-  { title: '早餐預算很明確', desc: '59% 的人外食早餐每餐花 50–100 元，單包 40–60 元剛好落在無痛帶。' },
-  { title: '購買搬到線上', desc: '台灣線上零食買家 6 年翻倍到 159 萬人，常溫訂閱制的時機成熟了。' },
+  { value: '10 億+', title: '蛋白質成顯學', desc: '超商高蛋白商品連續 3 年營收破 10 億，「蛋白質克數」成為選購第一眼。' },
+  { value: '69.3%', title: '早午餐都在外面', desc: '19–44 歲早、午餐外食比例達 65.9% 與 69.3%，不吃早餐比例也最高。' },
+  { value: '59%', title: '早餐預算很明確', desc: '外食早餐每餐花 50–100 元，單包 40–60 元剛好落在無痛帶。' },
+  { value: '159 萬', title: '購買搬到線上', desc: '台灣線上零食買家 6 年翻倍，常溫訂閱制的時機成熟了。' },
 ]
 
 export const marketSources =
