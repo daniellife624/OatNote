@@ -102,9 +102,7 @@ export function Footer() {
           <p className="mt-2 max-w-md text-sm leading-relaxed text-oat-200">{brand.slogan}</p>
         </div>
         <div className="text-sm text-oat-300 sm:text-right">
-          <p>個人化機能燕麥脆片訂閱盒・台灣</p>
-          <p className="mt-1">本網站產品資料、營養數值與配對規則為企劃示意。</p>
-          <p className="mt-1">© {YEAR} OatNote</p>
+          <p>© {YEAR} OatNote</p>
         </div>
       </div>
     </footer>

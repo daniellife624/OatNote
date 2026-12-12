@@ -49,7 +49,7 @@ export default function Engine() {
               <p className="text-sm font-bold text-oat-300">{m.formula}</p>
               <p className="mt-1 text-xl font-black">{m.title}</p>
               <p className="font-bold text-fiber">{m.detail}</p>
-              <div className="mt-4 space-y-1.5 rounded-2xl bg-kraft/90 p-3">
+              <div className="mt-4 space-y-1.5 rounded-2xl bg-oat-50 p-3 shadow-[inset_0_2px_6px_rgba(31,58,49,0.12)]">
                 {m.rows.map((count, ri) => {
                   const base: BaseKey = mi === 2 ? (ri === 0 ? 'fiber' : 'protein') : 'protein'
                   return (

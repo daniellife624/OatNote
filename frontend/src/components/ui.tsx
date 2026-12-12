@@ -189,7 +189,10 @@ export function Pouch({
   return (
     <div
       style={{
-        background: `linear-gradient(165deg, ${tint(hex, 38)} 0%, ${tint(hex, 68)} 100%)`,
+        background:
+          height < 48
+            ? `linear-gradient(165deg, ${tint(hex, 72)} 0%, ${hex} 100%)`
+            : `linear-gradient(165deg, ${tint(hex, 38)} 0%, ${tint(hex, 68)} 100%)`,
         animationDelay: `${delay}ms`,
         rotate: `${ROTATE[index % ROTATE.length]}deg`,
         height,
