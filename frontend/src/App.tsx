@@ -14,6 +14,10 @@ import Plans from './components/Plans'
 import StickerMarquee from './components/StickerMarquee'
 import WhyOatNote from './components/WhyOatNote'
 import BoxProvider from './BoxProvider'
+import DeviceShowcase from './components/DeviceShowcase'
+
+// RWD 展示裡的 iframe 會用 ?embed=1 載入首頁，那時不再顯示展示列（不然會無限套娃）
+const embedded = new URLSearchParams(window.location.search).has('embed')
 
 // 整頁由各區塊元件組成，順序就是頁面由上到下的順序
 export default function App() {
@@ -21,7 +25,8 @@ export default function App() {
     <BoxProvider>
       <Header />
       <main>
-        <Hero />
+        {!embedded && <DeviceShowcase />}
+        <Hero first={embedded} />
         <StickerMarquee />
         <WhyOatNote />
         <Personas />
@@ -36,7 +41,7 @@ export default function App() {
         <About />
       </main>
       <Footer />
-      <BackToTop />
+      {!embedded && <BackToTop />}
     </BoxProvider>
   )
 }

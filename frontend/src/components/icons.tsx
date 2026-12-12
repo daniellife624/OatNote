@@ -388,6 +388,24 @@ const UI = {
     </>
   ),
   dumbbell: <path d="M6 8v8M18 8v8M3.5 10.5v3M20.5 10.5v3M6 12h12" />,
+  laptop: (
+    <>
+      <rect x="4.5" y="5" width="15" height="10" rx="1.5" />
+      <path d="M2.5 18.5h19" />
+    </>
+  ),
+  tablet: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M11 18h2" />
+    </>
+  ),
+  phone: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2.2" />
+      <path d="M11 5.5h2" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>
 
 export type UiName = keyof typeof UI

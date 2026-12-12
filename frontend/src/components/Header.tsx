@@ -56,7 +56,15 @@ export default function Header() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
-        <a href="#top" className="group flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
+        <a
+          href="#"
+          className="group flex shrink-0 items-center gap-2"
+          onClick={(e) => {
+            e.preventDefault()
+            setOpen(false)
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
+        >
           <img
             src="/images/logo-mark.webp"
             alt=""

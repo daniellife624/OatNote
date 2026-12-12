@@ -11,7 +11,7 @@ const floating: { k: ToppingKey; x: string; y: string; r: number; depth: number;
   { k: 'cocoa', x: '86%', y: '64%', r: -8, depth: 14, size: 76 },
 ]
 
-export default function Hero() {
+export default function Hero({ first = true }: { first?: boolean }) {
   const [taglineIndex, setTaglineIndex] = useState(0)
   const [mouse, setMouse] = useState({ x: 0, y: 0 })
   const [poked, setPoked] = useState<ToppingKey | null>(null)
@@ -27,7 +27,7 @@ export default function Hero() {
   }
 
   return (
-    <section id="top" className="relative overflow-hidden px-5 pt-24 pb-16 sm:pt-32 sm:pb-24">
+    <section id="top" className={`relative scroll-mt-16 overflow-hidden px-5 pb-16 sm:pb-24 ${first ? 'pt-24 sm:pt-32' : 'pt-10 sm:pt-16'}`}>
       <div className="pointer-events-none absolute -top-32 -right-24 size-[28rem] rounded-full bg-brand-soft blur-3xl" />
       <div className="pointer-events-none absolute top-1/2 -left-40 size-96 rounded-full bg-oat-200/70 blur-3xl" />
 
