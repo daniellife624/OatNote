@@ -2,49 +2,74 @@
 
 @theme {
   --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif TC", "Noto Sans TC", serif;
+  --font-display: "Fraunces", "Noto Serif TC", serif;
 
   --color-oat-50: #fbf7f0;
   --color-oat-100: #f5ecdd;
   --color-oat-200: #eadbc3;
   --color-oat-300: #d9c29f;
-  --color-ink: #3a2e28;
-  --color-ink-soft: #6b5a50;
+  --color-kraft: #d9bc90;
 
-  /* 三色袋：已用 dataviz 驗證工具確認色盲可辨 */
-  --color-protein: #e0664a;
-  --color-fiber: #2b7fb8;
-  --color-classic: #b8860b;
+  /* 品牌色取自商標：深綠線條 + 赤陶小圓點 */
+  --color-ink: #1f3a31;
+  --color-ink-soft: #5a6a61;
+  --color-brand: #20664f;
+  --color-brand-dark: #174d3b;
+  --color-brand-soft: #e3efe8;
+  --color-accent: #c0603a;
 
-  --animate-float: float 4s ease-in-out infinite;
-  --animate-shake: shake 0.5s ease-in-out;
-  --animate-print: print 0.6s ease-out;
-  --animate-pop: pop 0.35s ease-out;
+  /* 三色袋（對應產品照的綠／米／棕袋）：已用 dataviz 驗證工具確認色盲可辨；
+     fiber 對比偏低，畫面上一律搭配文字標籤 */
+  --color-protein: #1b8a63;
+  --color-fiber: #cc951f;
+  --color-classic: #a94a2b;
+
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.6s ease-in-out;
+  --animate-shake: shake 0.5s ease-in-out infinite;
+  --animate-pop: pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
   --animate-drop: drop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-page: page 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-confetti: confetti 1.3s ease-out forwards;
 
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg) scale(1.06); }
+    50% { transform: rotate(6deg) scale(1.06); }
+    75% { transform: rotate(-3deg); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-4deg); }
+    40% { transform: rotate(4deg); }
+    60% { transform: rotate(-2deg); }
+    80% { transform: rotate(2deg); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
   @keyframes drop {
     from { transform: translateY(-18px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
   }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
-  @keyframes shake {
-    0%, 100% { transform: rotate(0); }
-    20% { transform: rotate(-3deg); }
-    40% { transform: rotate(3deg); }
-    60% { transform: rotate(-2deg); }
-    80% { transform: rotate(2deg); }
+  @keyframes page {
+    from { transform: translateX(24px) rotate(0.6deg); opacity: 0; }
+    to { transform: translateX(0) rotate(0); opacity: 1; }
   }
-  @keyframes print {
-    from { transform: translateY(-24px); opacity: 0; clip-path: inset(0 0 100% 0); }
-    to { transform: translateY(0); opacity: 1; clip-path: inset(0 0 0 0); }
-  }
-  @keyframes pop {
-    0% { transform: scale(0.6); opacity: 0; }
-    70% { transform: scale(1.08); }
-    100% { transform: scale(1); opacity: 1; }
+  @keyframes confetti {
+    0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(var(--rot)); opacity: 0; }
   }
 }
 
@@ -54,6 +79,28 @@ html {
 
 body {
   @apply bg-oat-50 font-sans text-ink antialiased;
+  overflow-x: clip;
+}
+
+/* 筆記本內頁的橫線紙 */
+.paper-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in oklab, var(--color-brand) 12%, transparent) 31px,
+    color-mix(in oklab, var(--color-brand) 12%, transparent) 32px
+  );
+}
+
+/* 細細的顆粒感，讓大色塊不那麼平 */
+.grain {
+  background-image: radial-gradient(rgba(31, 58, 49, 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+input[type='range'] {
+  accent-color: var(--color-brand);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -62,6 +109,7 @@ body {
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

@@ -1,118 +1,278 @@
 import { useState } from 'react'
-import { bases, flavorProcess, flavors, type BaseKey } from '../content'
-import { baseColor } from '../theme'
-import { Chip, Reveal, Section } from './ui'
+import { flavorProcess, series, toppingMap, toppings, type ToppingKey } from '../content'
+import { useCatalog } from '../hooks/useCatalog'
+import { Reveal, Section, Sticker } from './ui'
 
-interface Label {
-  id: number
-  base: BaseKey
-  flavor: string
-  series: string
-  note: string
+function Matrix({
+  pairInfo,
+  focus,
+  setFocus,
+}: {
+  pairInfo: ReturnType<typeof useCatalog>['pairInfo']
+  focus: ToppingKey
+  setFocus: (k: ToppingKey) => void
+}) {
+  const [cell, setCell] = useState<[ToppingKey, ToppingKey] | null>(['red_oolong', 'cocoa'])
+  const info = cell ? pairInfo(...cell) : undefined
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
+      <div className="overflow-x-auto">
+        <table className="mx-auto border-separate border-spacing-[3px]" aria-label="10 款配料兩兩相容矩陣">
+          <thead>
+            <tr>
+              <th />
+              {toppings.map((t) => (
+                <th key={t.key} scope="col" className="p-0">
+                  <button type="button" onClick={() => setFocus(t.key)} aria-label={t.name}>
+                    <Sticker k={t.key} size={28} className={focus === t.key ? 'scale-125' : 'opacity-80'} />
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {toppings.map((row) => (
+              <tr key={row.key}>
+                <th scope="row" className="p-0">
+                  <button type="button" onClick={() => setFocus(row.key)} aria-label={row.name}>
+                    <Sticker k={row.key} size={28} className={focus === row.key ? 'scale-125' : 'opacity-80'} />
+                  </button>
+                </th>
+                {toppings.map((col) => {
+                  if (row.key === col.key)
+                    return <td key={col.key} className="size-7 rounded-md bg-oat-200/60 sm:size-8" aria-hidden />
+                  const p = pairInfo(row.key, col.key)
+                  const lit = focus === row.key || focus === col.key
+                  const selected =
+                    cell && ((cell[0] === row.key && cell[1] === col.key) || (cell[0] === col.key && cell[1] === row.key))
+                  return (
+                    <td key={col.key} className="p-0">
+                      <button
+                        type="button"
+                        onMouseEnter={() => setCell([row.key, col.key])}
+                        onFocus={() => setCell([row.key, col.key])}
+                        onClick={() => setCell([row.key, col.key])}
+                        aria-label={`${row.name} × ${col.name}：${p?.ok ? '可以配' : '避雷'}`}
+                        className={`grid size-7 place-items-center rounded-md text-xs font-black transition sm:size-8 ${
+                          p?.ok ? 'bg-brand-soft text-brand' : 'bg-accent/15 text-accent'
+                        } ${lit ? '' : 'opacity-45'} ${selected ? 'scale-110 ring-2 ring-ink' : 'hover:scale-110'}`}
+                      >
+                        {p ? (p.ok ? '✓' : '✕') : ''}
+                      </button>
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 flex justify-center gap-4 text-xs text-ink-soft">
+          <span className="flex items-center gap-1">
+            <span className="grid size-4 place-items-center rounded bg-brand-soft text-[10px] font-black text-brand">✓</span>
+            白名單 29 組
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="grid size-4 place-items-center rounded bg-accent/15 text-[10px] font-black text-accent">✕</span>
+            黑名單 16 組
+          </span>
+        </p>
+      </div>
+
+      <div className="rounded-3xl bg-oat-50 p-6">
+        {cell && info ? (
+          <div key={cell.join()} className="animate-pop">
+            <div className="flex items-center gap-2">
+              <Sticker k={cell[0]} size={56} className="-rotate-6" />
+              <span className="text-2xl font-black text-ink-soft">×</span>
+              <Sticker k={cell[1]} size={56} className="rotate-6" />
+            </div>
+            <p className="mt-3 text-lg font-black">
+              {toppingMap[cell[0]].name} × {toppingMap[cell[1]].name}
+            </p>
+            {info.ok ? (
+              <p className="mt-2 leading-relaxed">
+                <span className="mr-2 rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white">✓ 安全白名單</span>
+                {info.reason}
+              </p>
+            ) : (
+              <div className="mt-2 leading-relaxed">
+                <span className="mr-2 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
+                  ✕ {info.group.title}
+                </span>
+                <p className="mt-2 text-ink-soft">{info.group.reason}</p>
+              </div>
+            )}
+          </div>
+        ) : (
+          <p className="text-ink-soft">滑過或點一下格子，看看這兩種配料合不合。</p>
+        )}
+        <p className="mt-6 border-t border-oat-200 pt-4 text-sm leading-relaxed text-ink-soft">
+          10 款配料理論上有 C(10,2) = 45 種配對；為了杜絕黑暗料理，後端硬性隔離 16 組，只從 29 組驗證過的安全白名單裡配。
+        </p>
+      </div>
+    </div>
+  )
 }
 
-const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]
-
 export default function Flavors() {
-  const [filter, setFilter] = useState<string>('全部')
-  const [label, setLabel] = useState<Label | null>(null)
+  const { catalog, error, retry, pairInfo } = useCatalog()
+  const [focus, setFocus] = useState<ToppingKey>('red_oolong')
+  const [view, setView] = useState<'library' | 'matrix'>('library')
+  const [wiggle, setWiggle] = useState<ToppingKey | null>(null)
+  const t = toppingMap[focus]
+  const s = series.find((x) => x.key === t.series)!
 
-  const shown = filter === '全部' ? flavors : flavors.filter((f) => f.series === filter)
-
-  function printLabel() {
-    const series = pick(flavors)
-    setLabel({
-      id: Date.now(),
-      base: pick(bases).key,
-      flavor: pick(series.items),
-      series: series.series,
-      note: series.scene,
-    })
-  }
-
-  const labelBase = label && bases.find((b) => b.key === label.base)!
+  const partners = toppings.filter((o) => o.key !== focus).map((o) => ({ o, info: pairInfo(focus, o.key) }))
+  const good = partners.filter((p) => p.info?.ok)
+  const bad = partners.filter((p) => p.info && !p.info.ok)
 
   return (
     <Section
       id="flavors"
-      eyebrow="1 BASE × 2 TOPPINGS"
-      title="台灣在地風味庫"
-      intro={`每包都是「1 種機能基底 ＋ 2 種配料」的黃金比例。${flavorProcess}`}
+      eyebrow="TAIWAN FLAVOR LIBRARY"
+      title="10 款台灣在地風味，兩兩配成你的一包"
+      intro={flavorProcess}
+      className="bg-white/50"
     >
-      <div className="flex flex-wrap gap-2">
-        {['全部', ...flavors.map((f) => f.series)].map((s) => (
-          <Chip key={s} active={filter === s} onClick={() => setFilter(s)}>
-            {s}
-          </Chip>
+      <div className="mb-6 flex gap-1 rounded-full bg-oat-100 p-1 sm:w-max" role="tablist">
+        {(
+          [
+            ['library', '🎨 風味貼紙牆'],
+            ['matrix', '🧪 避雷配對矩陣'],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={view === k}
+            onClick={() => setView(k)}
+            className={`flex-1 rounded-full px-4 py-2 text-sm font-bold whitespace-nowrap transition ${
+              view === k ? 'bg-white shadow-sm' : 'text-ink-soft hover:text-ink'
+            }`}
+          >
+            {label}
+          </button>
         ))}
       </div>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
-        {shown.map((f, i) => (
-          <Reveal key={f.series} delay={i * 80}>
-            <article className="group h-full rounded-3xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="flex items-center gap-3">
-                <span className="text-4xl transition group-hover:scale-125 group-hover:rotate-12">{f.emoji}</span>
-                <h3 className="text-xl font-black">{f.series}</h3>
-              </div>
-              <ul className="mt-4 space-y-2">
-                {f.items.map((item) => (
-                  <li key={item} className="rounded-xl bg-oat-100 px-4 py-2 font-medium">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm leading-relaxed text-ink-soft">{f.highlight}</p>
-              <p className="mt-3 text-sm font-bold">🕒 {f.scene}</p>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* 標籤機：隨機抽一包 */}
-      <Reveal className="mt-14">
-        <div className="grid items-center gap-8 rounded-3xl bg-ink p-6 text-oat-50 sm:p-10 md:grid-cols-2">
-          <div>
-            <h3 className="text-2xl font-black">今天吃哪包？讓標籤機決定</h3>
-            <p className="mt-3 leading-relaxed text-oat-300">
-              每一包都由標籤機即時印出口味組合、關鍵營養與專屬小語。按下去，抽一包今天的命定口味。
-            </p>
-            <button
-              type="button"
-              onClick={printLabel}
-              className="mt-6 rounded-full bg-oat-50 px-6 py-3 font-bold text-ink transition hover:-translate-y-0.5 active:scale-95"
-            >
-              🖨️ 印一張標籤
-            </button>
-          </div>
-
-          <div className="min-h-56">
-            <div className="mx-auto h-3 w-64 rounded-full bg-oat-300/40" />
-            {label && labelBase ? (
-              <div
-                key={label.id}
-                className="animate-print mx-auto -mt-1 w-64 rounded-b-lg border-2 border-dashed border-ink bg-oat-50 p-4 font-mono text-ink shadow-xl"
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span>OATNOTE</span>
-                  <span>40g</span>
+      {view === 'library' ? (
+        <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <Reveal>
+            <div className="space-y-5">
+              {series.map((sr) => (
+                <div key={sr.key}>
+                  <p className="text-sm font-bold text-ink-soft">
+                    {sr.emoji} {sr.name}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    {toppings
+                      .filter((x) => x.series === sr.key)
+                      .map((x) => (
+                        <button
+                          key={x.key}
+                          type="button"
+                          onClick={() => {
+                            setFocus(x.key)
+                            setWiggle(x.key)
+                          }}
+                          onAnimationEnd={() => setWiggle(null)}
+                          aria-pressed={focus === x.key}
+                          className={`flex w-24 flex-col items-center gap-1 rounded-2xl p-2 transition sm:w-28 ${
+                            focus === x.key ? 'bg-white shadow-md' : 'hover:bg-white/70'
+                          }`}
+                        >
+                          <Sticker k={x.key} size={72} className={wiggle === x.key ? 'animate-wiggle' : ''} />
+                          <span className="text-xs font-bold">{x.name}</span>
+                        </button>
+                      ))}
+                  </div>
                 </div>
-                <div className={`mt-2 h-1.5 rounded ${baseColor[label.base].bg}`} />
-                <p className="mt-3 text-xs text-ink-soft">基底</p>
-                <p className="font-bold">{labelBase.name}</p>
-                <p className="mt-2 text-xs text-ink-soft">配料・{label.series}</p>
-                <p className="font-bold">{label.flavor}</p>
-                <p className="mt-2 text-xs">
-                  蛋白質 {labelBase.nutrition.protein}g・纖維 {labelBase.nutrition.fiber}g
-                </p>
-                <p className="mt-3 border-t border-dashed border-ink-soft pt-2 text-xs">✎ {label.note}</p>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <div key={focus} className="animate-pop sticky top-20 rounded-[2rem] bg-white p-6 shadow-sm">
+              <div className="flex items-center gap-4">
+                <Sticker k={focus} size={96} />
+                <div>
+                  <p className="text-xs font-bold text-ink-soft">
+                    {s.emoji} {s.name}
+                  </p>
+                  <h3 className="text-2xl font-black">{t.name}</h3>
+                </div>
               </div>
-            ) : (
-              <p className="mt-10 text-center text-sm text-oat-300">標籤會從這裡印出來 ↑</p>
-            )}
-          </div>
+              <p className="mt-4 leading-relaxed">{t.desc}</p>
+              <p className="mt-2 text-sm text-ink-soft">
+                {s.process} 推薦吃法：{s.scene}。
+              </p>
+
+              {error && (
+                <p className="mt-4 rounded-2xl bg-accent/10 p-3 text-sm">
+                  {error}
+                  <button type="button" onClick={retry} className="ml-2 font-bold underline">
+                    重試
+                  </button>
+                </p>
+              )}
+              {catalog && (
+                <>
+                  <p className="mt-5 text-sm font-bold">✓ 最佳拍檔（{good.length}）</p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {good.map(({ o, info }) => (
+                      <li key={o.key}>
+                        <button
+                          type="button"
+                          onClick={() => setFocus(o.key)}
+                          title={info?.ok ? info.reason : ''}
+                          className="flex items-center gap-1 rounded-full bg-brand-soft py-1 pr-3 pl-1 text-xs font-bold transition hover:bg-brand hover:text-white"
+                        >
+                          <Sticker k={o.key} size={22} />
+                          {o.short}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  {bad.length > 0 && (
+                    <>
+                      <p className="mt-4 text-sm font-bold">✕ 避雷不同袋（{bad.length}）</p>
+                      <ul className="mt-2 flex flex-wrap gap-2">
+                        {bad.map(({ o, info }) => (
+                          <li
+                            key={o.key}
+                            title={info && !info.ok ? info.group.title : ''}
+                            className="flex items-center gap-1 rounded-full bg-accent/10 py-1 pr-3 pl-1 text-xs font-bold text-ink-soft line-through decoration-accent/60"
+                          >
+                            <Sticker k={o.key} size={22} className="opacity-60 grayscale" />
+                            {o.short}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          </Reveal>
         </div>
-      </Reveal>
+      ) : (
+        <Reveal>
+          {catalog ? (
+            <Matrix pairInfo={pairInfo} focus={focus} setFocus={setFocus} />
+          ) : (
+            <p className="rounded-3xl bg-white p-6 text-ink-soft">
+              {error ?? '載入配對矩陣中…'}
+              {error && (
+                <button type="button" onClick={retry} className="ml-2 font-bold underline">
+                  重試
+                </button>
+              )}
+            </p>
+          )}
+        </Reveal>
+      )}
     </Section>
   )
 }

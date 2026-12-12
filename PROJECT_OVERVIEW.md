@@ -1,50 +1,59 @@
 # OatNote 專案總覽（給下一次對話快速接手用）
 
-> 最後更新：2026-12-12（最新 commit `596d0cb`）。每完成一段工作，請更新「進度紀錄」與「待辦」。
+> 最後更新：2026-12-12。每完成一段工作，請更新「進度紀錄」與「待辦」。最新 commit 請看 `git log`。
 
 ## 這是什麼
 
-「脆脆念 OatNote」個人化機能燕麥脆片訂閱品牌的**單頁品牌網站**，含一個互動的「智慧配對」demo。
+「脆脆念 OatNote」個人化機能燕麥脆片訂閱品牌的**單頁品牌網站**，核心是互動的《OatNote 飲食筆記》6 題配對與開箱回饋閉環。
 繁體中文、手機優先。無資料庫、無 Docker、無登入、後端不存任何資料。
+內容依 Google Doc《產品企劃書》分頁整理（品牌、市場、產品、客群包裝、行銷上市）。
 
 - 前端：Vite 8 + React 19 + TypeScript 7 + Tailwind CSS v4（`@theme` 寫在 `index.css`），lint 用 oxlint
-- 後端：FastAPI + Uvicorn，Python 3.12
+- 後端：FastAPI + Uvicorn，Python 3.12，pytest
 - 線上：前端 https://oatnote.up.railway.app ／ 後端 https://backend-production-7c7f164f.up.railway.app
 - GitHub：daniellife624/OatNote（public），push 到 `main` 即自動部署 Railway
 
-本機啟動、環境變數、Railway 設定步驟都在 [README.md](README.md)，這裡不重複。
+本機啟動、檢查指令、環境變數、Railway 設定步驟都在 [README.md](README.md)，這裡不重複。
 
 ## 檔案地圖
 
 ```
 frontend/
-  index.html              # <title>、description、OG meta（2026-12-09 已設好）
-  public/favicon.svg
+  index.html              # title、description、OG meta（og:image = /og.jpg）、字型（Noto Sans/Serif TC、Fraunces）
+  public/og.jpg           # 社群分享圖 1200×630
+  public/images/          # logo-mark(.png/.webp 透明商標，也是 favicon)、logo-full、product、box、stickers/<配料id>.webp
   src/
     App.tsx               # 區塊順序 = 頁面由上到下
-    content.ts            # ★ 全站文案與產品資料（品牌、基底、風味、方案、流程…）
-    api.ts                # fetch 包裝 + 型別（Catalog / PairingResult）
-    theme.ts              # 三色袋 Tailwind class 與色碼、配對組合色
-    index.css             # Tailwind @theme：oat/ink 色、三色袋色、動畫 keyframes
-    hooks/useInView.ts    # 捲動進場偵測
+    content.ts            # ★ 全站文案與產品資料（品牌、痛點、市場數據、客群、基底、10 配料、6 題問卷、方案、上市活動…）
+    api.ts                # fetch 包裝 + 型別（Catalog / Note / Plan / Feedback），catalog 只抓一次
+    store.ts / BoxProvider.tsx  # 共用 context：飲食筆記配出的那一盒（回饋區要用）
+    theme.ts              # 三色袋 Tailwind class、色碼、tint()
+    index.css             # Tailwind @theme：oat/ink/brand/accent、三色袋色、動畫 keyframes、paper-lines、grain
+    hooks/useInView.ts / useCountUp.ts / useCatalog.ts（目錄＋pairInfo 查兩配料合不合）
     components/
-      ui.tsx              # 共用：Section（eyebrow+title）、Reveal（淡入）、Chip
-      Header.tsx / BackToTop.tsx
-      Hero.tsx            #top      標語 + specs 數字卡
-      WhyOatNote.tsx      #why      三個痛點 + 兩個 Persona
-      Match.tsx           #match    小測驗 → 推薦基底（純前端）
-      Bases.tsx           #bases    三大機能基底
-      Flavors.tsx         #flavors  台灣在地風味庫（1 基底 × 2 配料）
-      PairingDemo.tsx     #note/#try 30 秒飲食筆記 → 呼叫 POST /api/pairing（唯一接後端的區塊）
-      Feedback.tsx        #feedback 開箱 3 秒回饋（純前端示意）
-      BoxSection.tsx      #box      訂閱到開箱流程 + 包裝；內含 BoxPreview.tsx（20 包盒子預覽）
-      Plans.tsx           #plans    方案與 perks
-      About.tsx           #about    品牌故事、價值；同檔 export Footer
+      ui.tsx              # Section、Reveal、Chip、Button、Sticker、PairStickers、Pouch（CSS 袋子）、Confetti、BaseTag
+      Header.tsx / BackToTop.tsx / StickerMarquee.tsx
+      Hero.tsx            #top       標語、產品照＋視差貼紙、數字卡
+      WhyOatNote.tsx      #why       4 張痛點翻牌 + 市場數據 count-up
+      Personas.tsx        #who       A/B/C 三客群 tabs
+      Bases.tsx           #bases     三色袋點選 + 營養比一比長條圖
+      Flavors.tsx         #flavors   風味貼紙牆（最佳拍檔/避雷）＋ 10×10 避雷配對矩陣（讀後端 catalog）
+      Notebook.tsx        #note      ★ 6 題筆記本 wizard → POST /api/pairing；結果在 NoteResult.tsx
+      NoteResult.tsx                  飲控人格、《OatNote 飲食備忘錄》、20 包 BoxGrid、驚喜包揭曉
+      BoxGrid.tsx                     一盒 20 包的列表（結果、回饋共用）
+      Engine.tsx          #engine    四道規則 + 三種裝盒
+      Feedback.tsx        #feedback  標最愛＋3 滑桿 → POST /api/feedback → 下個月的盒子（沒寫筆記時用「小美」示範盒）
+      Packaging.tsx       #box       雙層包裝（產品照）+ 撕貼紙互動
+      Plans.tsx           #plans     2 方案 + 單盒毛利結構（可展開）
+      Launch.tsx          #launch    三階段上市、快閃站倒數、折扣碼複製、LINE 推播示意
+      About.tsx           #about     使命願景定位、4 價值、語氣切換；同檔 export Footer
 backend/
   railway.json            # 啟動指令 + 健康檢查 /api/health
   app/main.py             # FastAPI、CORS（ALLOWED_ORIGINS）
-  app/config.py
-  app/routers/pairing.py  # ★ 配對邏輯與資料：BASES、TOPPINGS、EXCLUSIONS、GOLDEN_PAIRS、_COMPAT 相容矩陣
+  app/data.py             # ★ 資料：BASES、SERIES、TOPPINGS(10)、EXCLUSIONS(4)、BLACKLIST(16)/WHITELIST(29)、SIGNATURE、SURPRISE_POOL(5)；import 時自檢 16+29=45
+  app/engine.py           # ★ 規則：make_plan（規則 1–3）、apply_feedback（規則 4）、備忘錄文字
+  app/routers/pairing.py  # API 路由（薄層）
+  tests/test_engine.py    # 13 個測試（含企劃書「小美」範例、隨機 400 組守規則）
 ```
 
 ## API
@@ -52,22 +61,31 @@ backend/
 | 方法 | 路徑 | 說明 |
 |---|---|---|
 | GET | `/api/health` | 健康檢查 |
-| GET | `/api/catalog` | 基底、配料（含系列與過敏原）、可排除忌口 |
-| POST | `/api/pairing` | body `{base, toppings[], exclude[]}` → 4–5 組配料兩兩組合，共 20 包 |
+| GET | `/api/catalog` | 基底、系列、配料（tags/style/sweet）、忌口、黑白名單、驚喜池 |
+| POST | `/api/pairing` | body `{need, ritual, toppings[], sweetness, exclude[], surprise}` → `Plan`（combos、memo、notes…） |
+| POST | `/api/feedback` | body `{combos, exclude, sweet, crunch, full, favorite}` → 下個月 combos、dropped、next_notes、season_notes |
 
-配對演算法（`pairing.py`）：移除含忌口過敏原的配料 → 剩不到 2 種回 422 → 兩兩算分（黃金組合 5 分，否則查系列相容矩陣，負分=衝突不配）→ 先讓每種配料都出場再依分數補滿 → 20 包平均分配。基底若含忌口只給 warning。
-**配料、過敏原、分數都是網站示意資料**，非真實產品規格。
+配對規則（`engine.py`）：
+1. 忌口對應配料移除；排除堅果時經典慢釋脆 → 高纖順暢脆。
+2. 只從 29 組白名單挑；勾 2 種且屬黑名單 → 422 並說明原因與替代。
+3. 勾 2 種 → 1×20；勾 4–6 種 → 5×4（驚喜：4 自選＋1 驚喜池）；雙基底 → 高纖/高蛋白各 10（2 種）或 4 組×5。組合不夠以杏仁→草莓→藍莓→蔓越莓補位。勾 3 種 → 422。選組合：先讓每種配料出場，再依分數（招牌組合、Q2 吃法、Q4 甜度）。
+4. 回饋：最愛倍增佔 2 格（擠掉最後一組）、太甜換低甜組合、容易餓加高飽足組合或改高蛋白基底；甜／脆／飽足寫入次季微調。
+
+**配料、過敏原、分數都是企劃示意資料**，非真實產品規格。
 
 ## 慣例與地雷
 
-- **改文案只動 `content.ts`**；改配對規則只動 `pairing.py`。前端 `BaseKey` = `protein | fiber | classic`，前後端要一致。
+- **改文案只動 `content.ts`**；改配對資料動 `data.py`、規則動 `engine.py`。配料 id（`red_oolong` 等）與 `BaseKey`（`protein|fiber|classic`）前後端要一致；貼紙檔名 = 配料 id。
 - Tailwind 不能字串拼接 class，動態顏色要從 `theme.ts` 的完整 class 對照表取。
-- 三色袋色碼同時存在 `index.css`（`--color-protein` 等）與 `theme.ts`（`baseHex`），改一個要改另一個。顏色已用 dataviz 驗證色盲可辨。
+- 三色袋色碼同時存在 `index.css`（`--color-protein` 等）與 `theme.ts`（`baseHex`），改一個要改另一個。目前 protein `#1b8a63`／fiber `#cc951f`／classic `#a94a2b`（對應產品照的綠／米／棕袋），已用 dataviz validator 驗證色盲可辨；fiber 對比偏低，畫面上一律配文字標籤。
+- 品牌色取自商標：brand `#20664f`、accent `#c0603a`、ink `#1f3a31`。
 - 不要用 PowerShell 寫檔（會加 UTF-8 BOM，曾讓 Railpack build 失敗）；用 Write/Edit 工具或 Bash。
 - `VITE_API_URL` 是 build 時寫入，改了要重新部署前端。後端 CORS 已允許 `oatnote.up.railway.app`。
-- 手機版要檢查水平溢出（曾修過包裝袋與 Hero 數字卡溢出）。
-- 驗證指令：`cd frontend && npm run typecheck && npm run lint && npm run build`。
-- Git：push 前一定先問使用者；commit 不加任何 AI 署名。
+- 手機版要檢查水平溢出。可用 Edge headless + playwright-core 量 `scrollWidth`（腳本放 scratchpad，不進 repo）。
+- lint 要保持 0 warning（oxlint 會抓 setState-in-effect、render 中呼叫 Math.random/Date）。
+- 驗證：`cd frontend && npm run typecheck && npm run lint && npm run build`；`cd backend && .venv/Scripts/python -m pytest`。
+- Git：push 前一定先問使用者；commit 不加任何 AI 署名（也不要 Co-Authored-By）。
+- 本機環境（無管理員權限的電腦）：Git、Node.js 裝在 `%LOCALAPPDATA%\Programs\`；Bash 裡若找不到 node，`export PATH="$PATH:/c/Users/2611094/AppData/Local/Programs/nodejs"`。
 
 ## 進度紀錄
 
@@ -77,11 +95,12 @@ backend/
 | 2026-12-09 | 完成互動品牌網站全部區塊 + 智慧配對 API |
 | 2026-12-09 | 換 favicon、完整 title 與 OG/social meta |
 | 2026-12-09 | 修手機版包裝袋與 Hero 數字卡溢出；前端網址改為 oatnote.up.railway.app |
-| 2026-12-12 | 換新電腦（無管理員權限）：Git、Node.js v26.15.0 皆裝在使用者目錄（`%LOCALAPPDATA%\Programs\`）；重建 `backend/.venv`、`npm ci`；typecheck／lint／build 全過 |
+| 2026-12-12 | 換新電腦（無管理員權限）：Git、Node.js v26.15.0 裝在使用者目錄；重建 `backend/.venv`、`npm ci` |
+| 2026-12-12 | 依《產品企劃書》大改版：10 配料＋16/29 黑白名單＋驚喜池的 OatNote Engine、6 題飲食筆記、回饋 API、pytest；前端全面重做（商標、產品照、貼紙、三色袋改色、配對矩陣、上市活動、OG 圖）；375/768/1440 無溢出 |
 
 ## 待辦 / 尚未做
 
 - [ ] 自訂網域（已延後）：前端用根網域、後端用 `api.` 子網域，更新 `ALLOWED_ORIGINS` 與 `VITE_API_URL` 後重新部署前端
-- [ ] 配對資料換成實際產品規格（目前為示意）
-- [ ] 「第二個月起回饋閉環微調」與開箱回饋只是文案／前端示意，沒有後端實作
-- [ ] OG 分享圖（如需要）
+- [ ] 配對資料換成實際產品規格（目前為企劃示意）
+- [ ] 回饋只算「下個月的盒子」，沒有儲存使用者資料（無資料庫）；LINE QR Code 綁定未實作
+- [ ] 上市活動的折扣碼、LINE 推播是文案示意，未串金流／LINE

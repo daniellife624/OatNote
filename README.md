@@ -27,6 +27,19 @@ npm run dev
 
 開發時前端呼叫 `/api/...`，Vite 會自動轉發到 `localhost:8000`（見 `frontend/vite.config.ts`）。
 
+### 檢查
+
+```powershell
+# 前端
+cd frontend
+npm run typecheck; npm run lint; npm run build
+
+# 後端（配對引擎的單元測試）
+cd backend
+.\.venv\Scripts\pip install -r requirements-dev.txt   # 只需第一次
+.\.venv\Scripts\python -m pytest
+```
+
 ## 環境變數
 
 | 位置 | 變數 | 說明 |
@@ -55,7 +68,8 @@ npm run dev
 ## 改內容
 
 - **網站文案**：全部在 [`frontend/src/content.ts`](frontend/src/content.ts)，改文字只要動這個檔案。
-- **配對規則**（配料、過敏原、風味相容分數）：在 [`backend/app/routers/pairing.py`](backend/app/routers/pairing.py)。目前是網站示意資料，請依實際產品調整。
+- **配對資料**（基底、10 款配料、忌口、16 組黑名單、29 組白名單、驚喜池）：在 [`backend/app/data.py`](backend/app/data.py)；**配對與回饋規則**在 [`backend/app/engine.py`](backend/app/engine.py)。目前是企劃示意資料。
+- **圖片**：`frontend/public/images/`（商標、產品照、10 款貼紙），分享圖是 `frontend/public/og.jpg`。
 - **頁面區塊**：每個區塊是 `frontend/src/components/` 底下的一個元件，順序在 `App.tsx`。
 
 ## API
@@ -63,7 +77,8 @@ npm run dev
 | 方法 | 路徑 | 說明 |
 |---|---|---|
 | GET | `/api/health` | 健康檢查 |
-| GET | `/api/catalog` | 基底、配料、可排除的過敏原 |
-| POST | `/api/pairing` | 依基底、4–6 種配料與忌口，配出 4–5 種組合（共 20 包） |
+| GET | `/api/catalog` | 基底、配料、忌口、黑白名單、驚喜池 |
+| POST | `/api/pairing` | 6 題飲食筆記 → 20 包配置與備忘錄文字 |
+| POST | `/api/feedback` | 這個月的盒子＋開箱回饋 → 下個月的盒子與次季微調 |
 
 後端不儲存任何資料，不需要資料庫。

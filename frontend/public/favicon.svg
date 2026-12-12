@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#3a2e28"/>
-  <!-- 防潮袋 -->
-  <path d="M17 19h30v28c0 3.3-2.7 6-6 6H23c-3.3 0-6-2.7-6-6z" fill="#f1e4cf"/>
-  <!-- 封口壓紋 -->
-  <path d="M17 21v-8l3.75 3 3.75-3 3.75 3 3.75-3 3.75 3 3.75-3 3.75 3L47 13v8z" fill="#e0664a"/>
-  <!-- 標籤 -->
-  <rect x="22" y="34" width="20" height="10" rx="2.5" fill="#e0664a"/>
-</svg>

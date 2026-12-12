@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.routers import pairing
 
-app = FastAPI(title="OatNote API", version="0.2.0")
+app = FastAPI(title="OatNote API", version="0.3.0")
 
 app.add_middleware(
     CORSMiddleware,
