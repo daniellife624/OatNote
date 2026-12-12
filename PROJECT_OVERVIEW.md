@@ -80,6 +80,7 @@ backend/
 - **改文案只動 `content.ts`**；改配對資料動 `data.py`、規則動 `engine.py`。配料 id（`red_oolong` 等）與 `BaseKey`（`protein|fiber|classic`）前後端要一致；貼紙檔名 = 配料 id。
 - Tailwind 不能字串拼接 class，動態顏色要從 `theme.ts` 的完整 class 對照表取。
 - 三色袋色碼同時存在 `index.css`（`--color-protein` 等）與 `theme.ts`（`baseHex`），改一個要改另一個。目前 protein `#1b8a63`／fiber `#cc951f`／classic `#a94a2b`（對應產品照的綠／米／棕袋），已用 dataviz validator 驗證色盲可辨；fiber 對比偏低，畫面上一律配文字標籤。
+- **風味不可宣稱「台灣在地」**（蔓越莓台灣不產）；可寫實際產地（鹿野紅烏龍、大湖草莓），系列名照企劃書（「酸甜果香系」）。
 - 品牌色取自商標：brand `#20664f`、accent `#c0603a`、ink `#1f3a31`。
 - `?embed=1`：給 RWD 展示的 iframe 用，`App.tsx` 在這個模式下不渲染 DeviceShowcase 與 BackToTop（否則會無限套娃）。新增「只在主頁顯示」的東西也要看這個旗標。
 - **不用 emoji**。圖示一律用 `components/icons.tsx`：`Illus`（48 格插畫圖示，商標同款線條＋赤陶小圓點）、`UiIcon`（24 格介面小圖示，currentColor）、`Face`（回饋表情）。新圖示加在同檔的 `ILLUS`／`UI` 表；`content.ts` 用 `icon: IllusName` 指定。
@@ -104,6 +105,7 @@ backend/
 | 2026-12-12 | 全站 emoji 換成商標風格的 SVG 線條圖示（icons.tsx），回饋表情改為隨滑桿變化的繪製表情 |
 | 2026-12-12 | 頁面最上方新增 RWD 展示列（筆電/平板/手機 iframe 即時載入首頁），桌機可在裝置內捲動 |
 | 2026-12-12 | 裝置展示改細邊框＋鋁框、整列壓扁（筆電 16:9、平板/手機視窗變矮）、文案改投資人導向；裝盒示意與小袋子提高對比；頁尾移除兩行說明 |
+| 2026-12-12 | 依企劃書修正：拿掉「在地風味」說法（蔓越莓非台灣產）；移除 Tone of Voice 區塊與 LINE 推播示意（改成折扣碼＋輕體驗盒優惠卡）；小袋子重畫成大袋同款縮小版 |
 
 ## 待辦 / 尚未做
 

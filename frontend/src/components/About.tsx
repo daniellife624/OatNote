@@ -1,10 +1,8 @@
-import { useState } from 'react'
-import { brand, values, voice } from '../content'
+import { brand, values } from '../content'
 import { Illus } from './icons'
 import { Reveal, Section } from './ui'
 
 export function About() {
-  const [warm, setWarm] = useState(true)
   return (
     <Section id="about" eyebrow="OUR BRAND" title="替你碎碎念的好朋友" intro={brand.nameStory} className="bg-white/50">
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
@@ -46,44 +44,6 @@ export function About() {
           </Reveal>
         ))}
       </div>
-
-      <Reveal className="mt-10">
-        <div className="rounded-[2rem] bg-ink p-6 text-oat-50 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="font-display text-sm font-semibold tracking-[0.25em] text-oat-300">TONE OF VOICE</p>
-              <p className="mt-2 leading-relaxed">{voice.persona}</p>
-            </div>
-            <div className="flex rounded-full bg-white/10 p-1" role="tablist" aria-label="切換說法">
-              {[
-                [false, '冷冰冰版'],
-                [true, '脆脆念版'],
-              ].map(([k, label]) => (
-                <button
-                  key={String(k)}
-                  type="button"
-                  role="tab"
-                  aria-selected={warm === k}
-                  onClick={() => setWarm(k as boolean)}
-                  className={`rounded-full px-4 py-2 text-sm font-bold transition ${warm === k ? 'bg-oat-50 text-ink' : 'text-oat-200'}`}
-                >
-                  {label as string}
-                </button>
-              ))}
-            </div>
-          </div>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {voice.rules.map((r) => (
-              <li key={r.title} className="rounded-2xl bg-white/8 p-4">
-                <p className="text-sm font-bold text-oat-300">{r.title}</p>
-                <p key={String(warm)} className={`animate-pop mt-1 text-lg font-bold ${warm ? '' : 'text-oat-300 line-through decoration-accent'}`}>
-                  {warm ? `「${r.warm}」` : `「${r.cold}」`}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
     </Section>
   )
 }

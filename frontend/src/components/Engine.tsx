@@ -53,9 +53,9 @@ export default function Engine() {
                 {m.rows.map((count, ri) => {
                   const base: BaseKey = mi === 2 ? (ri === 0 ? 'fiber' : 'protein') : 'protein'
                   return (
-                    <div key={ri} className="flex flex-wrap gap-[3px]">
+                    <div key={ri} className="flex flex-wrap justify-center gap-1">
                       {Array.from({ length: count }, (_, k) => (
-                        <Pouch key={k} base={base} index={k + ri} height={22} className="w-[13px] sm:w-[14px]" />
+                        <Pouch key={k} base={base} index={k + ri} height={30} className="w-[22px]" />
                       ))}
                     </div>
                   )

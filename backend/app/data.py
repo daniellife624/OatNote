@@ -33,7 +33,7 @@ BASES: dict[str, dict] = {
 
 SERIES: dict[str, str] = {
     "tea": "台灣茶韻與穀香系",
-    "fruit": "在地酸甜果香系",
+    "fruit": "酸甜果香系",
     "bold": "濃郁大人提神系",
     "crunch": "香脆堅果與台式鹹香系",
 }

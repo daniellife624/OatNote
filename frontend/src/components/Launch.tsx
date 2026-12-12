@@ -111,7 +111,7 @@ export default function Launch() {
           </div>
 
           <div className="flex flex-col gap-5">
-            <div className="rounded-[2rem] border-2 border-dashed border-accent bg-white p-6 text-center">
+            <div className="flex flex-1 flex-col rounded-[2rem] border-2 border-dashed border-accent bg-white p-6 text-center sm:p-8">
               <p className="text-sm font-bold text-ink-soft">快閃限定折扣碼</p>
               <button
                 type="button"
@@ -125,16 +125,27 @@ export default function Launch() {
                 </span>
               </button>
               <p className="mt-2 text-xs text-ink-soft">{e.codeNote}</p>
-            </div>
 
-            <div className="flex-1 rounded-[2rem] bg-oat-100 p-6">
-              <p className="text-sm font-bold text-ink-soft">隔天 15:15 的 LINE 推播長這樣</p>
-              <div className="mt-4 flex items-start gap-2">
-                <img src="/images/logo-mark.webp" alt="" className="size-9 shrink-0 rounded-full bg-white object-contain p-1.5" />
-                <div className="relative rounded-2xl rounded-tl-sm bg-white p-4 text-sm leading-relaxed shadow-sm">
-                  {launch.pushMessage}
-                  <span className="mt-2 block text-right text-[10px] text-ink-soft">下午 3:15</span>
-                </div>
+              <div className="my-6 border-t-2 border-dashed border-oat-200" />
+
+              <div className="text-left">
+                <p className="text-sm font-bold text-ink-soft">{e.offer.spec}</p>
+                <p className="mt-0.5 text-xl font-black">{e.offer.plan}</p>
+                <p className="mt-2 flex items-end gap-2">
+                  <span className="font-display text-4xl font-extrabold text-brand-dark">${e.offer.deal}</span>
+                  <span className="pb-1 text-ink-soft line-through">${e.offer.price}</span>
+                  <span className="mb-1.5 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
+                    平均每包 ${Math.round(e.offer.deal / 14)}
+                  </span>
+                </p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {e.offer.perks.map((perk) => (
+                    <li key={perk} className="flex gap-2">
+                      <UiIcon name="check" size={16} strokeWidth={2.6} className="mt-0.5 text-brand" />
+                      {perk}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>

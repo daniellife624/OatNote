@@ -132,8 +132,8 @@ export default function Flavors() {
   return (
     <Section
       id="flavors"
-      eyebrow="TAIWAN FLAVOR LIBRARY"
-      title="10 款台灣在地風味，兩兩配成你的一包"
+      eyebrow="FLAVOR LIBRARY"
+      title="10 款精選風味，兩兩配成你的一包"
       intro={flavorProcess}
       className="bg-white/50"
     >

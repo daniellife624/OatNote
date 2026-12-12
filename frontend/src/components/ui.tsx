@@ -186,13 +186,45 @@ export function Pouch({
   height?: number
 }) {
   const hex = baseHex[base]
+  const mini = height < 48
+
+  // 小尺寸：同一款袋子的縮小版（封口壓紋、側邊光澤、白標籤），外加一圈細描邊維持對比
+  if (mini)
+    return (
+      <div
+        style={{
+          background: `linear-gradient(165deg, ${tint(hex, 46)} 0%, ${tint(hex, 76)} 100%)`,
+          boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${hex} 55%, transparent), -2px 2px 5px -3px rgba(31,58,49,0.45)`,
+          animationDelay: `${delay}ms`,
+          rotate: `${ROTATE[index % ROTATE.length] * 0.6}deg`,
+          height,
+        }}
+        className={`animate-drop relative origin-bottom rounded-t-[3px] rounded-b-[6px] ${className}`}
+      >
+        <div
+          className="absolute inset-x-0 top-0 h-[4px] rounded-t-[3px]"
+          style={{
+            background: `repeating-linear-gradient(90deg, rgba(255,255,255,0.45) 0 1px, transparent 1px 2.5px), ${tint(hex, 90)}`,
+          }}
+        />
+        <div className="absolute top-[7px] bottom-[42%] left-[2.5px] w-[1.5px] rounded-full bg-white/45" />
+        <div className="absolute inset-x-[3px] bottom-[3px] flex h-[36%] flex-col items-center justify-center gap-[2px] rounded-[2px] bg-[#fffaf2] shadow-[0_1px_1px_rgba(31,58,49,0.18)]">
+          {mystery ? (
+            <span className="text-[9px] leading-none font-black text-accent">?</span>
+          ) : (
+            <>
+              <span className="block h-[1.5px] w-[62%] rounded-full" style={{ background: hex, opacity: 0.55 }} />
+              <span className="block h-[1.5px] w-[40%] rounded-full bg-ink/25" />
+            </>
+          )}
+        </div>
+      </div>
+    )
+
   return (
     <div
       style={{
-        background:
-          height < 48
-            ? `linear-gradient(165deg, ${tint(hex, 72)} 0%, ${hex} 100%)`
-            : `linear-gradient(165deg, ${tint(hex, 38)} 0%, ${tint(hex, 68)} 100%)`,
+        background: `linear-gradient(165deg, ${tint(hex, 38)} 0%, ${tint(hex, 68)} 100%)`,
         animationDelay: `${delay}ms`,
         rotate: `${ROTATE[index % ROTATE.length]}deg`,
         height,
@@ -206,17 +238,12 @@ export function Pouch({
         }}
       />
       <div className="absolute top-3 bottom-3 left-1 w-0.5 rounded-full bg-white/35" />
-      {height < 48 ? (
-        // 小尺寸只畫袋子本體，驚喜包打個問號
-        mystery && <span className="absolute inset-0 grid place-items-center pt-1 text-[11px] font-black text-white">?</span>
-      ) : (
-        <div className="absolute inset-x-1.5 bottom-2 grid min-h-5 place-items-center rounded-[4px] bg-[#fffaf2] px-1 py-1 text-center shadow-[0_1px_2px_rgba(31,58,49,0.2)]">
-          {height >= 100 && <span className="text-[7px] leading-none tracking-[0.15em] text-ink-soft">OATNOTE</span>}
-          <span className={`truncate leading-tight font-bold text-ink ${height >= 100 ? 'text-xs' : 'text-[8px]'}`}>
-            {mystery ? '？' : label}
-          </span>
-        </div>
-      )}
+      <div className="absolute inset-x-1.5 bottom-2 grid min-h-5 place-items-center rounded-[4px] bg-[#fffaf2] px-1 py-1 text-center shadow-[0_1px_2px_rgba(31,58,49,0.2)]">
+        {height >= 100 && <span className="text-[7px] leading-none tracking-[0.15em] text-ink-soft">OATNOTE</span>}
+        <span className={`truncate leading-tight font-bold text-ink ${height >= 100 ? 'text-xs' : 'text-[8px]'}`}>
+          {mystery ? '？' : label}
+        </span>
+      </div>
     </div>
   )
 }

@@ -52,7 +52,7 @@ export default function BoxGrid({ rows, animateKey }: { rows: BoxRow[]; animateK
                 </div>
               </div>
               <div className="flex shrink-0 items-end gap-1 sm:justify-end">
-                <div className="flex flex-wrap items-end gap-[3px]" style={{ maxWidth: 10 * 22 }}>
+                <div className="flex flex-wrap items-end gap-1" style={{ maxWidth: 10 * 26 }}>
                   {Array.from({ length: r.packs }, (_, k) => (
                     <Pouch
                       key={k}
@@ -60,8 +60,8 @@ export default function BoxGrid({ rows, animateKey }: { rows: BoxRow[]; animateK
                       index={starts[i] + k}
                       delay={(starts[i] + k) * 35}
                       mystery={r.mystery}
-                      height={34}
-                      className="w-[19px]"
+                      height={30}
+                      className="w-[22px]"
                     />
                   ))}
                 </div>
