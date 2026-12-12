@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { planPerks, plans, unitEconomics } from '../content'
+import { UiIcon } from './icons'
 import { Reveal, Section } from './ui'
 
 export default function Plans() {
@@ -46,7 +47,8 @@ export default function Plans() {
                     p.highlight ? 'bg-oat-50 text-ink' : 'bg-ink text-oat-50'
                   }`}
                 >
-                  先寫筆記配一盒 →
+                  先寫筆記配一盒
+                  <UiIcon name="arrowRight" size={16} className="ml-1.5 -mt-0.5" />
                 </a>
               </div>
             </div>
@@ -58,7 +60,8 @@ export default function Plans() {
         <ul className="flex flex-wrap justify-center gap-2">
           {planPerks.map((perk) => (
             <li key={perk} className="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-sm">
-              ✓ {perk}
+              <UiIcon name="check" size={15} strokeWidth={2.6} className="mr-1.5 -mt-0.5 text-brand" />
+              {perk}
             </li>
           ))}
         </ul>

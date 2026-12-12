@@ -3,15 +3,15 @@ import { api, type Combo, type FeedbackResult, type Note } from '../api'
 import { feedbackCopy, sampleNote } from '../content'
 import { useBox } from '../store'
 import BoxGrid, { type BoxRow } from './BoxGrid'
+import { Face, Illus, UiIcon } from './icons'
 import { Button, Reveal, Section } from './ui'
 
 type Key = (typeof feedbackCopy.sliders)[number]['key']
-const faces = ['😣', '🙁', '😊', '🙁', '😣']
 
 const STATUS: Record<string, { text: string; className: string }> = {
-  favorite: { text: '❤️ 最愛倍增', className: 'bg-accent text-white' },
-  new: { text: '✨ 新加入', className: 'bg-brand text-white' },
-  boosted: { text: '💪 換高蛋白', className: 'bg-protein/15 text-protein' },
+  favorite: { text: '本月最愛・倍增', className: 'bg-accent text-white' },
+  new: { text: '新加入', className: 'bg-brand text-white' },
+  boosted: { text: '換高蛋白基底', className: 'bg-protein/15 text-protein' },
 }
 
 export default function Feedback() {
@@ -84,7 +84,7 @@ function Panel({
       packs: c.packs,
       onClick: multi ? () => setFavorite((f) => (f === i ? null : i)) : undefined,
       selected: favorite === i,
-      tag: favorite === i ? STATUS.favorite : c.kind === 'surprise' ? { text: '🎁 驚喜', className: 'bg-accent/15 text-accent' } : undefined,
+      tag: favorite === i ? STATUS.favorite : c.kind === 'surprise' ? { text: '驚喜', className: 'bg-accent/15 text-accent' } : undefined,
     })) ?? []
 
   const nextMonth: BoxRow[] =
@@ -119,9 +119,7 @@ function Panel({
                   <label key={s.key} className="block">
                     <span className="flex items-center justify-between font-bold">
                       {s.label}
-                      <span key={v} className="animate-pop text-2xl" aria-hidden>
-                        {faces[v + 2]}
-                      </span>
+                      <Face value={v} />
                     </span>
                     <input
                       type="range"
@@ -141,17 +139,26 @@ function Panel({
                 )
               })}
               <Button onClick={submit} disabled={!combos || loading} className="w-full">
-                {loading ? '記下來了，計算中…' : '📮 送出回饋，看下個月'}
+                {loading ? (
+                  '記下來了，計算中…'
+                ) : (
+                  <>
+                    <UiIcon name="send" size={17} />
+                    送出回饋，看下個月
+                  </>
+                )}
               </Button>
             </div>
           </div>
 
           <div className="grain self-start rounded-[2rem] bg-ink p-5 text-oat-50 sm:p-6 lg:sticky lg:top-20">
-            <p className="text-sm font-bold text-oat-300">③ 📒 OatNote 幫你記下了</p>
+            <p className="text-sm font-bold text-oat-300">③ OatNote 幫你記下了</p>
             {!result ? (
               <div className="grid min-h-80 place-items-center text-center">
                 <div>
-                  <p className="text-5xl">📦</p>
+                  <span className="mx-auto grid size-20 place-items-center rounded-full bg-white/8">
+                    <Illus name="gift" size={48} className="text-oat-300" />
+                  </span>
                   <p className="mt-3 text-oat-200">送出回饋後，這裡會出現下個月的盒子</p>
                 </div>
               </div>
@@ -184,7 +191,10 @@ function Panel({
               </div>
             )}
             {error && <p className="mt-4 rounded-2xl bg-accent/30 p-3 text-sm">{error}</p>}
-            <p className="mt-6 rounded-2xl bg-accent p-4 text-sm font-bold text-white">🎁 {feedbackCopy.reward}</p>
+            <p className="mt-6 flex gap-2 rounded-2xl bg-accent p-4 text-sm font-bold text-white">
+              <UiIcon name="gift" size={18} className="shrink-0" />
+              {feedbackCopy.reward}
+            </p>
           </div>
         </div>
   )

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { bases, personas, toppingMap } from '../content'
 import { baseColor, baseHex } from '../theme'
+import { UiIcon } from './icons'
 import { PairStickers, Reveal, Section } from './ui'
 
 export default function Personas() {
@@ -78,7 +79,8 @@ export default function Personas() {
               ))}
             </ul>
             <a href="#note" className="mt-auto pt-6 text-sm font-bold text-brand hover:underline">
-              寫我的飲食筆記，配出專屬組合 →
+              寫我的飲食筆記，配出專屬組合
+              <UiIcon name="arrowRight" size={15} className="ml-1 -mt-0.5" />
             </a>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { boxModes, engineRules, type BaseKey } from '../content'
+import { UiIcon } from './icons'
 import { Pouch, Reveal, Section } from './ui'
 
 export default function Engine() {
@@ -32,7 +33,7 @@ export default function Engine() {
               <p className={`mt-3 text-sm leading-relaxed ${active === i ? 'text-ink' : 'text-oat-200'}`}>{r.desc}</p>
               {i < engineRules.length - 1 && (
                 <span className="absolute top-1/2 -right-3 z-10 hidden size-6 -translate-y-1/2 place-items-center rounded-full bg-accent text-xs text-white md:grid">
-                  →
+                  <UiIcon name="arrowRight" size={14} strokeWidth={2.4} />
                 </span>
               )}
             </button>

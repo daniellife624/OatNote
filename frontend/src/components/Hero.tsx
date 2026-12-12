@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react'
 import { brand, heroStats, toppingMap, type ToppingKey } from '../content'
 import { Button, Sticker } from './ui'
+import { UiIcon } from './icons'
 
 // 環繞產品照的貼紙：位置（%）、角度、視差強度
 const floating: { k: ToppingKey; x: string; y: string; r: number; depth: number; size: number }[] = [
@@ -54,7 +55,10 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="#note">✍️ 30 秒配出我的一盒</Button>
+            <Button href="#note">
+              <UiIcon name="pen" size={17} />
+              30 秒配出我的一盒
+            </Button>
             <Button href="#flavors" variant="ghost">
               逛逛 10 款風味
             </Button>

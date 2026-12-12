@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { brand, values, voice } from '../content'
+import { Illus } from './icons'
 import { Reveal, Section } from './ui'
 
 export function About() {
@@ -35,7 +36,9 @@ export function About() {
         {values.map((v, i) => (
           <Reveal key={v.en} delay={i * 80}>
             <div className="group h-full rounded-3xl border-2 border-oat-200 bg-white p-6 transition hover:-translate-y-1 hover:border-brand hover:shadow-lg">
-              <span className="inline-block text-3xl transition group-hover:animate-wiggle">{v.emoji}</span>
+              <span className="grid size-14 place-items-center rounded-2xl bg-brand-soft transition duration-300 group-hover:-rotate-6 group-hover:bg-white">
+                <Illus name={v.icon} size={38} />
+              </span>
               <p className="mt-3 text-lg font-black">{v.zh}</p>
               <p className="font-display text-xs font-semibold tracking-[0.15em] text-ink-soft">{v.en}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">{v.desc}</p>
@@ -53,8 +56,8 @@ export function About() {
             </div>
             <div className="flex rounded-full bg-white/10 p-1" role="tablist" aria-label="切換說法">
               {[
-                [false, '🤖 冷冰冰版'],
-                [true, '💚 脆脆念版'],
+                [false, '冷冰冰版'],
+                [true, '脆脆念版'],
               ].map(([k, label]) => (
                 <button
                   key={String(k)}

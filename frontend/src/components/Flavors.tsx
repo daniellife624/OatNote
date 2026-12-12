@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { flavorProcess, series, toppingMap, toppings, type ToppingKey } from '../content'
 import { useCatalog } from '../hooks/useCatalog'
+import { Illus, UiIcon } from './icons'
 import { Reveal, Section, Sticker } from './ui'
 
 function Matrix({
@@ -58,7 +59,7 @@ function Matrix({
                           p?.ok ? 'bg-brand-soft text-brand' : 'bg-accent/15 text-accent'
                         } ${lit ? '' : 'opacity-45'} ${selected ? 'scale-110 ring-2 ring-ink' : 'hover:scale-110'}`}
                       >
-                        {p ? (p.ok ? '✓' : '✕') : ''}
+                        {p && <UiIcon name={p.ok ? 'check' : 'cross'} size={14} strokeWidth={2.6} />}
                       </button>
                     </td>
                   )
@@ -69,11 +70,11 @@ function Matrix({
         </table>
         <p className="mt-3 flex justify-center gap-4 text-xs text-ink-soft">
           <span className="flex items-center gap-1">
-            <span className="grid size-4 place-items-center rounded bg-brand-soft text-[10px] font-black text-brand">✓</span>
+            <span className="grid size-4 place-items-center rounded bg-brand-soft text-brand"><UiIcon name="check" size={11} strokeWidth={3} /></span>
             白名單 29 組
           </span>
           <span className="flex items-center gap-1">
-            <span className="grid size-4 place-items-center rounded bg-accent/15 text-[10px] font-black text-accent">✕</span>
+            <span className="grid size-4 place-items-center rounded bg-accent/15 text-accent"><UiIcon name="cross" size={11} strokeWidth={3} /></span>
             黑名單 16 組
           </span>
         </p>
@@ -92,13 +93,14 @@ function Matrix({
             </p>
             {info.ok ? (
               <p className="mt-2 leading-relaxed">
-                <span className="mr-2 rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white">✓ 安全白名單</span>
+                <span className="mr-2 inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 align-middle text-xs font-bold text-white"><UiIcon name="check" size={12} strokeWidth={2.6} />安全白名單</span>
                 {info.reason}
               </p>
             ) : (
               <div className="mt-2 leading-relaxed">
-                <span className="mr-2 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
-                  ✕ {info.group.title}
+                <span className="mr-2 inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
+                  <UiIcon name="cross" size={12} strokeWidth={2.6} />
+                  {info.group.title}
                 </span>
                 <p className="mt-2 text-ink-soft">{info.group.reason}</p>
               </div>
@@ -138,10 +140,10 @@ export default function Flavors() {
       <div className="mb-6 flex gap-1 rounded-full bg-oat-100 p-1 sm:w-max" role="tablist">
         {(
           [
-            ['library', '🎨 風味貼紙牆'],
-            ['matrix', '🧪 避雷配對矩陣'],
+            ['library', '風味貼紙牆', 'grid'],
+            ['matrix', '避雷配對矩陣', 'matrix'],
           ] as const
-        ).map(([k, label]) => (
+        ).map(([k, label, icon]) => (
           <button
             key={k}
             type="button"
@@ -152,6 +154,7 @@ export default function Flavors() {
               view === k ? 'bg-white shadow-sm' : 'text-ink-soft hover:text-ink'
             }`}
           >
+            <UiIcon name={icon} size={15} className="mr-1.5 -mt-0.5" />
             {label}
           </button>
         ))}
@@ -163,8 +166,9 @@ export default function Flavors() {
             <div className="space-y-5">
               {series.map((sr) => (
                 <div key={sr.key}>
-                  <p className="text-sm font-bold text-ink-soft">
-                    {sr.emoji} {sr.name}
+                  <p className="flex items-center gap-2 text-sm font-bold text-ink-soft">
+                    <Illus name={sr.icon} size={26} />
+                    {sr.name}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-3">
                     {toppings
@@ -198,8 +202,9 @@ export default function Flavors() {
               <div className="flex items-center gap-4">
                 <Sticker k={focus} size={96} />
                 <div>
-                  <p className="text-xs font-bold text-ink-soft">
-                    {s.emoji} {s.name}
+                  <p className="flex items-center gap-1.5 text-xs font-bold text-ink-soft">
+                    <Illus name={s.icon} size={20} />
+                    {s.name}
                   </p>
                   <h3 className="text-2xl font-black">{t.name}</h3>
                 </div>
@@ -219,7 +224,7 @@ export default function Flavors() {
               )}
               {catalog && (
                 <>
-                  <p className="mt-5 text-sm font-bold">✓ 最佳拍檔（{good.length}）</p>
+                  <p className="mt-5 flex items-center gap-1.5 text-sm font-bold text-brand"><UiIcon name="check" size={15} strokeWidth={2.6} />最佳拍檔（{good.length}）</p>
                   <ul className="mt-2 flex flex-wrap gap-2">
                     {good.map(({ o, info }) => (
                       <li key={o.key}>
@@ -237,7 +242,7 @@ export default function Flavors() {
                   </ul>
                   {bad.length > 0 && (
                     <>
-                      <p className="mt-4 text-sm font-bold">✕ 避雷不同袋（{bad.length}）</p>
+                      <p className="mt-4 flex items-center gap-1.5 text-sm font-bold text-accent"><UiIcon name="cross" size={15} strokeWidth={2.6} />避雷不同袋（{bad.length}）</p>
                       <ul className="mt-2 flex flex-wrap gap-2">
                         {bad.map(({ o, info }) => (
                           <li

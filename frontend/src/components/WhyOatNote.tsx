@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { marketInsights, marketSources, marketStats, painPoints } from '../content'
 import { useCountUp } from '../hooks/useCountUp'
 import { useInView } from '../hooks/useInView'
+import { Illus, UiIcon } from './icons'
 import { Reveal, Section } from './ui'
 
 function PainCard({ p, index }: { p: (typeof painPoints)[number]; index: number }) {
@@ -16,15 +17,21 @@ function PainCard({ p, index }: { p: (typeof painPoints)[number]; index: number 
         style={{ transform: flipped ? 'rotateY(180deg)' : 'none' }}
       >
         <div className="absolute inset-0 flex flex-col rounded-3xl border-2 border-oat-200 bg-white p-6 [backface-visibility:hidden]">
-          <span className="text-4xl">{p.emoji}</span>
-          <h3 className="mt-3 text-lg font-black">{p.problem}</h3>
+          <span className="grid size-16 place-items-center rounded-2xl bg-brand-soft">
+            <Illus name={p.icon} />
+          </span>
+          <h3 className="mt-4 text-lg font-black">{p.problem}</h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">「{p.quote}」</p>
-          <span className="mt-auto pt-4 text-sm font-bold text-accent">翻過來看脆脆念怎麼解 ↻</span>
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-accent">
+            翻過來看脆脆念怎麼解 <UiIcon name="flip" size={15} />
+          </span>
         </div>
         <div className="absolute inset-0 flex flex-col rounded-3xl bg-brand p-6 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <span className="font-display text-sm font-semibold tracking-[0.2em] text-brand-soft">OATNOTE FIX</span>
           <p className="mt-3 text-lg leading-relaxed font-bold">{p.answer}</p>
-          <span className="mt-auto pt-4 text-sm font-bold text-brand-soft">↻ 翻回去</span>
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-brand-soft">
+            <UiIcon name="restart" size={15} /> 翻回去
+          </span>
         </div>
       </button>
     </Reveal>

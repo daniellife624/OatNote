@@ -1,4 +1,5 @@
 import { toppingMap, type BaseKey, type ToppingKey } from '../content'
+import { Illus } from './icons'
 import { PairStickers, Pouch } from './ui'
 
 export interface BoxRow {
@@ -32,7 +33,9 @@ export default function BoxGrid({ rows, animateKey }: { rows: BoxRow[]; animateK
                   {i + 1}
                 </span>
                 {r.mystery ? (
-                  <span className="grid h-11 w-[70px] shrink-0 place-items-center rounded-xl bg-accent/15 text-2xl">🎁</span>
+                  <span className="grid h-11 w-[70px] shrink-0 place-items-center rounded-xl bg-accent/10">
+                    <Illus name="gift" size={32} className="text-accent" />
+                  </span>
                 ) : (
                   <PairStickers pair={r.toppings} size={44} />
                 )}

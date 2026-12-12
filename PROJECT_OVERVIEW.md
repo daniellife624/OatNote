@@ -32,6 +32,7 @@ frontend/
     hooks/useInView.ts / useCountUp.ts / useCatalog.ts（目錄＋pairInfo 查兩配料合不合）
     components/
       ui.tsx              # Section、Reveal、Chip、Button、Sticker、PairStickers、Pouch（CSS 袋子）、Confetti、BaseTag
+      icons.tsx           # 全站 SVG 圖示：Illus、UiIcon、Face（取代 emoji）
       Header.tsx / BackToTop.tsx / StickerMarquee.tsx
       Hero.tsx            #top       標語、產品照＋視差貼紙、數字卡
       WhyOatNote.tsx      #why       4 張痛點翻牌 + 市場數據 count-up
@@ -79,6 +80,7 @@ backend/
 - Tailwind 不能字串拼接 class，動態顏色要從 `theme.ts` 的完整 class 對照表取。
 - 三色袋色碼同時存在 `index.css`（`--color-protein` 等）與 `theme.ts`（`baseHex`），改一個要改另一個。目前 protein `#1b8a63`／fiber `#cc951f`／classic `#a94a2b`（對應產品照的綠／米／棕袋），已用 dataviz validator 驗證色盲可辨；fiber 對比偏低，畫面上一律配文字標籤。
 - 品牌色取自商標：brand `#20664f`、accent `#c0603a`、ink `#1f3a31`。
+- **不用 emoji**。圖示一律用 `components/icons.tsx`：`Illus`（48 格插畫圖示，商標同款線條＋赤陶小圓點）、`UiIcon`（24 格介面小圖示，currentColor）、`Face`（回饋表情）。新圖示加在同檔的 `ILLUS`／`UI` 表；`content.ts` 用 `icon: IllusName` 指定。
 - 不要用 PowerShell 寫檔（會加 UTF-8 BOM，曾讓 Railpack build 失敗）；用 Write/Edit 工具或 Bash。
 - `VITE_API_URL` 是 build 時寫入，改了要重新部署前端。後端 CORS 已允許 `oatnote.up.railway.app`。
 - 手機版要檢查水平溢出。可用 Edge headless + playwright-core 量 `scrollWidth`（腳本放 scratchpad，不進 repo）。
@@ -97,6 +99,7 @@ backend/
 | 2026-12-09 | 修手機版包裝袋與 Hero 數字卡溢出；前端網址改為 oatnote.up.railway.app |
 | 2026-12-12 | 換新電腦（無管理員權限）：Git、Node.js v26.15.0 裝在使用者目錄；重建 `backend/.venv`、`npm ci` |
 | 2026-12-12 | 依《產品企劃書》大改版：10 配料＋16/29 黑白名單＋驚喜池的 OatNote Engine、6 題飲食筆記、回饋 API、pytest；前端全面重做（商標、產品照、貼紙、三色袋改色、配對矩陣、上市活動、OG 圖）；375/768/1440 無溢出 |
+| 2026-12-12 | 全站 emoji 換成商標風格的 SVG 線條圖示（icons.tsx），回饋表情改為隨滑桿變化的繪製表情 |
 
 ## 待辦 / 尚未做
 

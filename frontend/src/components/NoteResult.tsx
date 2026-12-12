@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Plan } from '../api'
 import { bases, personalities, toppingMap } from '../content'
 import BoxGrid, { type BoxRow } from './BoxGrid'
+import { Illus, UiIcon } from './icons'
 import { BaseTag, Button, Confetti } from './ui'
 
 export default function NoteResult({
@@ -36,7 +37,7 @@ export default function NoteResult({
       c.kind === 'filled'
         ? { text: '系統補位', className: 'bg-fiber/20 text-[#8a6410]' }
         : c.kind === 'surprise' && revealed
-          ? { text: `🎁 驚喜・${c.surprise_title}`, className: 'bg-accent text-white' }
+          ? { text: `驚喜・${c.surprise_title}`, className: 'bg-accent text-white' }
           : plan.box_type === 'dual'
             ? { text: bases.find((b) => b.key === c.base)!.short, className: 'bg-oat-100 text-ink' }
             : undefined,
@@ -47,13 +48,17 @@ export default function NoteResult({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm font-bold text-accent">你的飲控人格是</p>
-          <p className="animate-pop font-serif text-3xl font-black text-brand-dark sm:text-4xl">
-            {person.emoji} {person.name}
+          <p className="animate-pop mt-1 flex items-center gap-3 font-serif text-3xl font-black text-brand-dark sm:text-4xl">
+            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-soft">
+              <Illus name={person.icon} size={40} />
+            </span>
+            {person.name}
           </p>
         </div>
         {seconds !== null && (
           <span className="animate-pop rounded-full bg-brand px-4 py-1.5 text-sm font-bold text-white shadow">
-            ⏱ {seconds} 秒寫完{seconds <= 30 ? '，真的 30 秒內！' : ''}
+            <UiIcon name="clock" size={15} className="mr-1.5 -mt-0.5" />
+            {seconds} 秒寫完{seconds <= 30 ? '，真的 30 秒內！' : ''}
           </span>
         )}
       </div>
@@ -71,7 +76,8 @@ export default function NoteResult({
           ))}
           {plan.removed.length > 0 && (
             <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-bold">
-              🚫 已排除 {plan.removed.map((t) => toppingMap[t].name).join('、')}
+              <UiIcon name="ban" size={12} className="mr-1 -mt-0.5 text-accent" />
+              已排除 {plan.removed.map((t) => toppingMap[t].name).join('、')}
             </span>
           )}
         </div>
@@ -90,7 +96,9 @@ export default function NoteResult({
         </div>
         {surprise && !revealed && (
           <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-accent/10 p-4">
-            <span className={`text-3xl ${shaking ? 'animate-shake' : ''}`}>🎁</span>
+            <span className={`grid size-12 place-items-center rounded-xl bg-white ${shaking ? 'animate-shake' : ''}`}>
+              <Illus name="gift" size={34} className="text-accent" />
+            </span>
             <p className="min-w-0 flex-1 text-sm font-bold">盒子裡藏了 {surprise.packs} 包私心隱藏版，等不及開箱？</p>
             <Button onClick={reveal} disabled={shaking} className="py-2">
               {shaking ? '拆封中…' : '現在偷看'}
@@ -99,7 +107,7 @@ export default function NoteResult({
         )}
         {surprise && revealed && (
           <p className="animate-pop mt-4 rounded-2xl bg-accent/10 p-4 text-sm leading-relaxed">
-            <b>🎁 {surprise.surprise_title}：</b>
+            <b className="text-accent">驚喜揭曉・{surprise.surprise_title}：</b>
             {surprise.reason}
           </p>
         )}
@@ -107,20 +115,27 @@ export default function NoteResult({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl bg-white/80 p-5">
-          <p className="font-black">📒 我們幫你記下的細節</p>
+          <p className="flex items-center gap-2 font-black">
+            <UiIcon name="note" size={18} className="text-brand" />
+            我們幫你記下的細節
+          </p>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-soft">
             {plan.notes.map((n) => (
               <li key={n}>・{n}</li>
             ))}
             {plan.warnings.map((w) => (
-              <li key={w} className="text-accent">
-                ⚠️ {w}
+              <li key={w} className="flex gap-1.5 text-accent">
+                <UiIcon name="alert" size={15} className="mt-1" />
+                {w}
               </li>
             ))}
           </ul>
         </div>
         <div className="rounded-2xl bg-white/80 p-5">
-          <p className="font-black">🥣 每包基底營養（40g）</p>
+          <p className="flex items-center gap-2 font-black">
+            <UiIcon name="bowl" size={18} className="text-brand" />
+            每包基底營養（40g）
+          </p>
           <ul className="mt-2 space-y-2 text-sm">
             {plan.bases.map((k) => {
               const b = bases.find((x) => x.key === k)!
@@ -138,12 +153,16 @@ export default function NoteResult({
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Button href="#feedback">開箱後給 3 秒回饋 →</Button>
+        <Button href="#feedback">
+          開箱後給 3 秒回饋
+          <UiIcon name="arrowRight" size={17} />
+        </Button>
         <Button href="#plans" variant="ghost">
           看訂閱方案
         </Button>
         <button type="button" onClick={onRestart} className="rounded-full px-5 py-3 font-bold text-ink-soft hover:bg-oat-100">
-          ↺ 重寫一本
+          <UiIcon name="restart" size={16} className="mr-1.5 -mt-0.5" />
+          重寫一本
         </button>
       </div>
       <p className="text-xs text-ink-soft">＊配料、過敏原與相容規則為網站示意資料，實際以產品標示為準。</p>

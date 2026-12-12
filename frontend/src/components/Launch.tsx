@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { launch } from '../content'
+import { UiIcon } from './icons'
 import { Reveal, Section } from './ui'
 
 function useCountdown(target: string) {
@@ -59,7 +60,10 @@ export default function Launch() {
                   階段 {i + 1}・{p.when}
                 </span>
                 <p className="mt-1 text-xl font-black">{p.title}</p>
-                <p className={`text-sm font-bold ${phase === i ? 'text-oat-300' : 'text-ink-soft'}`}>📍 {p.where}</p>
+                <p className={`mt-0.5 flex items-center gap-1 text-sm font-bold ${phase === i ? 'text-oat-300' : 'text-ink-soft'}`}>
+                  <UiIcon name="pin" size={14} />
+                  {p.where}
+                </p>
                 <p className={`mt-3 text-sm leading-relaxed ${phase === i ? 'text-oat-200' : 'text-ink-soft'}`}>{p.desc}</p>
               </button>
             </li>
@@ -74,7 +78,10 @@ export default function Launch() {
             <h3 className="mt-1 font-serif text-3xl font-black">{e.name}</h3>
             <p className="mt-3 font-bold">{e.dates}</p>
             <p className="text-sm text-brand-soft">{e.hours.join('｜')}</p>
-            <p className="mt-1 text-sm text-brand-soft">📍 {e.place}</p>
+            <p className="mt-1 flex items-center gap-1 text-sm text-brand-soft">
+              <UiIcon name="pin" size={14} />
+              {e.place}
+            </p>
 
             <div className="mt-6 grid grid-cols-4 gap-2" aria-live="off">
               {parts.map((p) => (
@@ -112,7 +119,10 @@ export default function Launch() {
                 className="group mt-2 inline-flex items-center gap-2 rounded-2xl bg-accent/10 px-5 py-3 font-display text-3xl font-extrabold tracking-wider text-accent transition hover:bg-accent hover:text-white active:scale-95"
               >
                 {e.code}
-                <span className="text-sm font-bold">{copied ? '✓ 已複製' : '複製'}</span>
+                <span className="inline-flex items-center gap-1 text-sm font-bold">
+                  {copied && <UiIcon name="check" size={14} strokeWidth={2.6} />}
+                  {copied ? '已複製' : '複製'}
+                </span>
               </button>
               <p className="mt-2 text-xs text-ink-soft">{e.codeNote}</p>
             </div>

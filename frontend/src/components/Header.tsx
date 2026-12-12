@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { brand } from '../content'
+import { UiIcon } from './icons'
 
 const links = [
   { id: 'why', label: '為什麼' },
@@ -87,7 +88,7 @@ export default function Header() {
             href="#note"
             className="hidden rounded-full bg-brand px-4 py-2 text-sm font-bold text-white shadow-md shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark sm:inline-block"
           >
-            ✍️ 寫我的筆記
+            <UiIcon name="pen" size={15} className="mr-1.5 -mt-0.5" />寫我的筆記
           </a>
           <button
             type="button"
@@ -131,7 +132,7 @@ export default function Header() {
             onClick={() => setOpen(false)}
             className="mt-4 block rounded-2xl bg-brand px-4 py-4 text-center font-bold text-white"
           >
-            ✍️ 30 秒寫我的飲食筆記
+            <UiIcon name="pen" size={16} className="mr-2 -mt-0.5" />30 秒寫我的飲食筆記
           </a>
         </div>
       )}

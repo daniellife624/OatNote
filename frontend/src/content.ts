@@ -1,6 +1,8 @@
 // 網站所有文案與產品資料集中在這裡。組員要改文字，只需要改這個檔案。
 // 內容依《產品企劃書》整理；配對規則（黑白名單、驚喜池）的唯一來源是後端 backend/app/data.py。
 
+import type { IllusName } from './components/icons'
+
 export type BaseKey = 'protein' | 'fiber' | 'classic'
 export type ToppingKey =
   | 'red_oolong'
@@ -42,25 +44,25 @@ export const heroStats = [
 // ── 痛點 → 解法（翻牌） ──────────────────────────────────────
 export const painPoints = [
   {
-    emoji: '💧',
+    icon: 'soggy' as IllusName,
     problem: '大袋麥片兩週就潮掉',
     quote: '台灣太潮濕，開封沒多久就軟爛，吃到最後只剩碎屑。',
     answer: '40g 單次充氮防潮隨手包，開袋即食、不沾手，放辦公室抽屜也不怕。',
   },
   {
-    emoji: '🍯',
+    icon: 'label' as IllusName,
     problem: '標榜健康，其實高糖低蛋白',
     quote: '翻過來一看全是糖漿和油脂，蛋白質少得可憐。',
     answer: '3 大機能基底，正面直接標示克數：高蛋白控醣脆每包約 12g 蛋白、高纖順暢脆約 8.5g 纖維。',
   },
   {
-    emoji: '😮‍💨',
-    problem: '同一個口味，吃到第三天就膩',
+    icon: 'repeat' as IllusName,
+    problem: '同一口味，吃三天就膩',
     quote: '健康食品口味都差不多，很難長期堅持。',
     answer: '10 款台灣在地風味兩兩配對，一盒最多 5 種組合輪替，一週 5 個工作日天天不重複。',
   },
   {
-    emoji: '🧮',
+    icon: 'calc' as IllusName,
     problem: '算熱量、背成分表好累',
     quote: '每天算蛋白質和碳水，比上班還累。',
     answer: '30 秒寫完飲食筆記，忌口和衝突口味系統幫你避開，開箱後 3 秒回饋，下個月自動微調。',
@@ -222,32 +224,32 @@ export const baseNote =
 export const packSpec = '40g 單包 ＝ 28–30g 機能基底 ＋ 10–12g 雙配料'
 
 // ── 10 款配料 ───────────────────────────────────────────────
-export const series: { key: SeriesKey; name: string; emoji: string; process: string; scene: string }[] = [
+export const series: { key: SeriesKey; name: string; icon: IllusName; process: string; scene: string }[] = [
   {
     key: 'tea',
     name: '台灣茶韻與穀香系',
-    emoji: '🍵',
+    icon: 'tea',
     process: '茶粉與芝麻粉裹入燕麥烘焙不沉底，強化酥脆度與炭焙回甘感。',
     scene: '早晨搭無糖豆漿或鮮奶',
   },
   {
     key: 'fruit',
     name: '在地酸甜果香系',
-    emoji: '🍓',
+    icon: 'berry',
     process: '低溫凍乾與無糖烘乾切丁，保留天然酸甜與酥鬆／微 Q 咬感，零額外糖負擔。',
     scene: '搭無糖希臘優格或直接單吃',
   },
   {
     key: 'bold',
     name: '濃郁大人提神系',
-    emoji: '☕',
+    icon: 'bean',
     process: '微苦大人味可可與焦糖拿鐵烘豆香氣，精準滿足減醣期的甜點渴望。',
     scene: '午後三點配黑咖啡',
   },
   {
     key: 'crunch',
     name: '香脆堅果與台式鹹香系',
-    emoji: '🥜',
+    icon: 'nut',
     process: '杏仁脆片薄脆百搭；外銷級毛豆低溫乾燥，自帶植物蛋白與台式鹹香硬脆。',
     scene: '追劇或健身後補蛋白',
   },
@@ -293,25 +295,25 @@ export const notebook = {
     options: [
       {
         key: 'protein' as Need,
-        emoji: '💪',
+        icon: 'dumbbell' as IllusName,
         text: '正在減脂控醣、少吃精緻澱粉，或運動後想補充明確的蛋白質克數',
         result: '高蛋白控醣脆',
       },
       {
         key: 'fiber' as Need,
-        emoji: '🌿',
+        icon: 'wheat' as IllusName,
         text: '早午餐常外食、蔬果堅果吃不夠，希望補滿纖維、下午不犯睏',
         result: '高纖順暢脆',
       },
       {
         key: 'classic' as Need,
-        emoji: '🥛',
+        icon: 'bowl' as IllusName,
         text: '工作日早晨 3 分鐘配無糖豆漿／優格快速出門，或想找無負擔的減量點心',
         result: '經典慢釋脆',
       },
       {
         key: 'dual' as Need,
-        emoji: '🌗',
+        icon: 'daynight' as IllusName,
         text: '早上想補纖維順暢、下午想補蛋白解饞，我全都要一點',
         result: '雙基底混搭（10 包高纖＋10 包高蛋白）',
       },
@@ -321,9 +323,9 @@ export const notebook = {
     label: 'Q2｜食用儀式',
     q: '打開隨手包時，你通常怎麼吃？',
     options: [
-      { key: 'dry' as Ritual, emoji: '🤏', text: '辦公室下午三點直接抓著吃！要喀滋不沾手的酥脆感' },
-      { key: 'soak' as Ritual, emoji: '🥣', text: '早晨倒進無糖豆漿、冰鮮奶或希臘優格裡' },
-      { key: 'both' as Ritual, emoji: '🔀', text: '兩種吃法我都要，看心情切換' },
+      { key: 'dry' as Ritual, icon: 'pouch' as IllusName, text: '辦公室下午三點直接抓著吃！要喀滋不沾手的酥脆感' },
+      { key: 'soak' as Ritual, icon: 'glass' as IllusName, text: '早晨倒進無糖豆漿、冰鮮奶或希臘優格裡' },
+      { key: 'both' as Ritual, icon: 'swap' as IllusName, text: '兩種吃法我都要，看心情切換' },
     ],
   },
   q3: {
@@ -335,19 +337,19 @@ export const notebook = {
     label: 'Q4｜甜度座標',
     q: '對你來說，剛剛好不膩的甜度大概在哪裡？',
     options: [
-      { emoji: '🍵', title: '幾乎無甜・原味控', text: '偏好茶韻微苦、黑可可與鹹香毛豆／杏仁，果乾減量' },
-      { emoji: '🧋', title: '微甜剛好・三分糖', text: '手搖飲微糖標準，果香與穀物烘焙甜味平衡' },
-      { emoji: '🍯', title: '幸福微醺・五分甜', text: '喜歡龍眼蜜、微焦黑糖與草莓／肉桂蘋果的香甜' },
+      { icon: 'leaf' as IllusName, title: '幾乎無甜・原味控', text: '偏好茶韻微苦、黑可可與鹹香毛豆／杏仁，果乾減量' },
+      { icon: 'bubbletea' as IllusName, title: '微甜剛好・三分糖', text: '手搖飲微糖標準，果香與穀物烘焙甜味平衡' },
+      { icon: 'honey' as IllusName, title: '幸福微醺・五分甜', text: '喜歡龍眼蜜、微焦黑糖與草莓／肉桂蘋果的香甜' },
     ],
   },
   q5: {
     label: 'Q5｜脆脆念的避雷清單',
     q: '有哪些成分，要幫你寫進「絕對不要出現」的備忘裡？',
     options: [
-      { key: 'nuts' as ExclusionKey, emoji: '🥜', label: '堅果類', hint: '杏仁脆片、經典慢釋脆內含扁桃仁片' },
-      { key: 'caffeine' as ExclusionKey, emoji: '☕', label: '咖啡因', hint: '深焙咖啡、鹿野紅烏龍' },
-      { key: 'cinnamon' as ExclusionKey, emoji: '🍎', label: '肉桂香氣', hint: '肉桂蜜蘋果' },
-      { key: 'sesame' as ExclusionKey, emoji: '⚫', label: '芝麻', hint: '焙炒黑芝麻' },
+      { key: 'nuts' as ExclusionKey, icon: 'nut' as IllusName, label: '堅果類', hint: '杏仁脆片、經典慢釋脆內含扁桃仁片' },
+      { key: 'caffeine' as ExclusionKey, icon: 'mug' as IllusName, label: '咖啡因', hint: '深焙咖啡、鹿野紅烏龍' },
+      { key: 'cinnamon' as ExclusionKey, icon: 'cinnamon' as IllusName, label: '肉桂香氣', hint: '肉桂蜜蘋果' },
+      { key: 'sesame' as ExclusionKey, icon: 'sesame' as IllusName, label: '芝麻', hint: '焙炒黑芝麻' },
     ],
     none: '我不挑食，交給你們配！',
   },
@@ -355,32 +357,32 @@ export const notebook = {
     label: 'Q6｜探索冒險度',
     q: '這盒 20 包裡，想留多少空間給意想不到的驚喜？',
     options: [
-      { key: false, emoji: '🛡️', title: '安全牌萬歲', text: '每一組都精準命中我勾的配料，穩穩吃最安心' },
-      { key: true, emoji: '🎁', title: '留 1 格給驚喜', text: '4 組自選＋1 組脆脆念私心隱藏版跨界組合，開箱揭曉！' },
+      { key: false, icon: 'shield' as IllusName, title: '安全牌萬歲', text: '每一組都精準命中我勾的配料，穩穩吃最安心' },
+      { key: true, icon: 'gift' as IllusName, title: '留 1 格給驚喜', text: '4 組自選＋1 組脆脆念私心隱藏版跨界組合，開箱揭曉！' },
     ],
   },
 }
 
 /** 測驗結果的飲控人格（行銷活動《你的飲控碎碎念診斷》） */
-export const personalities: Record<Need, { name: string; emoji: string; desc: string }> = {
+export const personalities: Record<Need, { name: string; icon: IllusName; desc: string }> = {
   protein: {
     name: '蛋白焦慮症',
-    emoji: '💪',
+    icon: 'dumbbell',
     desc: '每一口都在算蛋白質，卻早就吃膩雞胸肉和乳清。你需要像零食一樣爽脆、標示真的過關的選擇。',
   },
   fiber: {
     name: '順暢卡關族',
-    emoji: '🌿',
+    icon: 'wheat',
     desc: '外食吃不到菜、下午三點準時犯睏。你需要好消化、飽足感持久、放抽屜也不怕受潮的日常補給。',
   },
   classic: {
     name: '下午三點嘴饞怪',
-    emoji: '🍪',
+    icon: 'cookie',
     desc: '嘴巴一閒下來就想咬點脆的，又怕手搖飲和餅乾讓你破功。你需要一包份量剛剛好、耐吃又不膩的日常小點。',
   },
   dual: {
     name: '早纖晚蛋白・全都要派',
-    emoji: '🌗',
+    icon: 'daynight',
     desc: '早上要順暢、下午要補蛋白，你很清楚自己要什麼。一盒兩種基底，早晚各有任務。',
   },
 }
@@ -567,10 +569,10 @@ export const launch = {
 
 // ── 品牌 ───────────────────────────────────────────────────
 export const values = [
-  { zh: '被惦記的溫度', en: 'Thoughtful Care', emoji: '💌', desc: '把冰冷的營養算式，轉化成貼心的「碎碎念」叮嚀與開箱驚喜。' },
-  { zh: '剛剛好哲學', en: 'Just-Right Balance', emoji: '⚖️', desc: '不過度甜膩、不過量包裝、不強迫飲食極端，追求能長期持續的均衡。' },
-  { zh: '真實無負擔', en: 'Honest Nutrition', emoji: '🌾', desc: '採用透明的原型穀物與食材，拒絕以過多糖漿掩蓋風味。' },
-  { zh: '持續進化', en: 'Always Tuning', emoji: '🎛️', desc: '沒有一成不變的標準配方，透過每一次回饋，陪著你的身體狀態一起微調。' },
+  { zh: '被惦記的溫度', en: 'Thoughtful Care', icon: 'letter' as IllusName, desc: '把冰冷的營養算式，轉化成貼心的「碎碎念」叮嚀與開箱驚喜。' },
+  { zh: '剛剛好哲學', en: 'Just-Right Balance', icon: 'scale' as IllusName, desc: '不過度甜膩、不過量包裝、不強迫飲食極端，追求能長期持續的均衡。' },
+  { zh: '真實無負擔', en: 'Honest Nutrition', icon: 'wheat' as IllusName, desc: '採用透明的原型穀物與食材，拒絕以過多糖漿掩蓋風味。' },
+  { zh: '持續進化', en: 'Always Tuning', icon: 'sliders' as IllusName, desc: '沒有一成不變的標準配方，透過每一次回饋，陪著你的身體狀態一起微調。' },
 ]
 
 export const voice = {

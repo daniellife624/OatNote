@@ -13,6 +13,7 @@ import {
 } from '../content'
 import { useCatalog } from '../hooks/useCatalog'
 import { useBox } from '../store'
+import { Illus, UiIcon, type IllusName } from './icons'
 import NoteResult from './NoteResult'
 import { Button, Reveal, Section, Sticker } from './ui'
 
@@ -42,13 +43,13 @@ const validCount = (n: number) => n === 2 || (n >= 4 && n <= 6)
 function Option({
   selected,
   onClick,
-  emoji,
+  icon,
   title,
   children,
 }: {
   selected: boolean
   onClick: () => void
-  emoji: string
+  icon: IllusName
   title?: string
   children: ReactNode
 }) {
@@ -63,8 +64,14 @@ function Option({
           : 'border-oat-200 bg-white hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-sm'
       }`}
     >
-      <span className={`text-2xl transition ${selected ? 'scale-125' : ''}`}>{emoji}</span>
-      <span className="min-w-0">
+      <span
+        className={`grid size-12 shrink-0 place-items-center rounded-xl transition duration-300 ${
+          selected ? 'bg-white' : 'bg-oat-50'
+        }`}
+      >
+        <Illus name={icon} size={34} className={`text-brand transition duration-300 ${selected ? 'scale-110' : ''}`} />
+      </span>
+      <span className="min-w-0 self-center">
         {title && <span className="block font-black">{title}</span>}
         <span className={title ? 'text-sm text-ink-soft' : 'font-bold'}>{children}</span>
       </span>
@@ -73,7 +80,7 @@ function Option({
           selected ? 'border-brand bg-brand' : 'border-oat-300'
         }`}
       >
-        {selected ? '✓' : ''}
+        {selected && <UiIcon name="check" size={13} strokeWidth={3} />}
       </span>
     </button>
   )
@@ -168,7 +175,7 @@ export default function Notebook() {
     page = (
       <div className="grid gap-3 sm:grid-cols-2">
         {notebook.q1.options.map((o) => (
-          <Option key={o.key} selected={d.need === o.key} onClick={() => set('need', o.key)} emoji={o.emoji} title={`→ ${o.result}`}>
+          <Option key={o.key} selected={d.need === o.key} onClick={() => set('need', o.key)} icon={o.icon} title={o.result}>
             {o.text}
           </Option>
         ))}
@@ -181,7 +188,7 @@ export default function Notebook() {
     page = (
       <div className="grid gap-3">
         {notebook.q2.options.map((o) => (
-          <Option key={o.key} selected={d.ritual === o.key} onClick={() => set('ritual', o.key)} emoji={o.emoji}>
+          <Option key={o.key} selected={d.ritual === o.key} onClick={() => set('ritual', o.key)} icon={o.icon}>
             {o.text}
           </Option>
         ))}
@@ -198,8 +205,9 @@ export default function Notebook() {
         <div className="mt-4 space-y-4">
           {series.map((s) => (
             <div key={s.key}>
-              <p className="text-xs font-bold text-ink-soft">
-                {s.emoji} {s.name}
+              <p className="flex items-center gap-1.5 text-xs font-bold text-ink-soft">
+                <Illus name={s.icon} size={22} />
+                {s.name}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {toppings
@@ -234,19 +242,22 @@ export default function Notebook() {
             <span className={`rounded-full px-2.5 py-0.5 ${validCount(n) ? 'bg-brand text-white' : 'bg-oat-200'}`}>
               已勾 {n} 種
             </span>
-            {boxType ? `→ ${boxType}` : n === 3 ? '→ 再勾 1 種開啟輪替盒，或退回 2 種專一盒' : '→ 勾 2 種或 4–6 種'}
+            <UiIcon name="arrowRight" size={14} className="text-ink-soft" />
+            {boxType ?? (n === 3 ? '再勾 1 種開啟輪替盒，或退回 2 種專一盒' : '勾 2 種或 4–6 種')}
           </p>
           {n === 2 && twoInfo && (
-            <p className={`mt-2 ${twoInfo.ok ? 'text-brand' : 'text-accent'}`}>
+            <p className={`mt-2 flex gap-1.5 ${twoInfo.ok ? 'text-brand' : 'text-accent'}`}>
+              <UiIcon name={twoInfo.ok ? 'check' : 'cross'} size={16} strokeWidth={2.6} className="mt-0.5" />
               {twoInfo.ok
-                ? `✓ ${toppingMap[d.toppings[0]].name} × ${toppingMap[d.toppings[1]].name}：${twoInfo.reason}`
-                : `✕ 這兩種屬於「${twoInfo.group.title}」，換一種試試：${twoInfo.group.reason}`}
+                ? `${toppingMap[d.toppings[0]].name} × ${toppingMap[d.toppings[1]].name}：${twoInfo.reason}`
+                : `這兩種屬於「${twoInfo.group.title}」，換一種試試：${twoInfo.group.reason}`}
             </p>
           )}
           {n >= 4 && catalog && (
-            <p className={`mt-2 ${pairsOk >= 5 ? 'text-brand' : 'text-[#8a6410]'}`}>
+            <p className={`mt-2 flex gap-1.5 ${pairsOk >= 5 ? 'text-brand' : 'text-[#8a6410]'}`}>
+              <UiIcon name={pairsOk >= 5 ? 'check' : 'alert'} size={16} strokeWidth={2.4} className="mt-0.5" />
               {pairsOk >= 5
-                ? `✓ 避開衝突後可以配出 ${pairsOk} 組，夠排一盒 5 種輪替。`
+                ? `避開衝突後可以配出 ${pairsOk} 組，夠排一盒 5 種輪替。`
                 : `目前只配得出 ${pairsOk} 組不打架的組合，再多勾 1 種會更豐富；不勾也沒關係，系統會用杏仁脆片或果乾補齊。`}
             </p>
           )}
@@ -260,9 +271,9 @@ export default function Notebook() {
     page = (
       <div>
         <div className="rounded-3xl bg-white p-6 text-center shadow-sm">
-          <p key={d.sweetness} className="animate-pop text-6xl">
-            {o.emoji}
-          </p>
+          <span key={d.sweetness} className="animate-pop mx-auto grid size-24 place-items-center rounded-full bg-brand-soft">
+            <Illus name={o.icon} size={64} />
+          </span>
           <p className="mt-3 text-xl font-black">{o.title}</p>
           <p className="mt-1 text-sm text-ink-soft">{o.text}</p>
           <input
@@ -300,7 +311,7 @@ export default function Notebook() {
               <Option
                 key={o.key}
                 selected={on}
-                emoji={o.emoji}
+                icon={o.icon}
                 title={o.label}
                 onClick={() =>
                   setD((prev) => ({
@@ -318,7 +329,7 @@ export default function Notebook() {
         <div className="mt-3">
           <Option
             selected={d.noneExcluded}
-            emoji="🙌"
+            icon="plate"
             onClick={() => setD((prev) => ({ ...prev, exclude: [], noneExcluded: !prev.noneExcluded }))}
           >
             {notebook.q5.none}
@@ -327,12 +338,14 @@ export default function Notebook() {
         <div aria-live="polite">
           {d.exclude.includes('nuts') && d.need === 'classic' && (
             <p className="animate-pop mt-4 rounded-2xl bg-fiber/15 p-3 text-sm">
-              🔁 經典慢釋脆內含扁桃仁片，會幫你換成無堅果的「高纖順暢脆」。
+              <UiIcon name="swap" size={15} className="mr-1.5 -mt-0.5 text-[#8a6410]" />
+              經典慢釋脆內含扁桃仁片，會幫你換成無堅果的「高纖順暢脆」。
             </p>
           )}
           {lost.length > 0 && (
             <p className="animate-pop mt-4 rounded-2xl bg-accent/10 p-3 text-sm">
-              🚫 會幫你拿掉：{lost.map((t) => toppingMap[t].name).join('、')}
+              <UiIcon name="ban" size={15} className="mr-1.5 -mt-0.5 text-accent" />
+              會幫你拿掉：{lost.map((t) => toppingMap[t].name).join('、')}
               {!validCount(usable.length) && (
                 <>
                   ，剩下 {usable.length} 種。
@@ -353,7 +366,7 @@ export default function Notebook() {
     page = (
       <div className="grid gap-3 sm:grid-cols-2">
         {notebook.q6.options.map((o) => (
-          <Option key={String(o.key)} selected={d.surprise === o.key} onClick={() => set('surprise', o.key)} emoji={o.emoji} title={o.title}>
+          <Option key={String(o.key)} selected={d.surprise === o.key} onClick={() => set('surprise', o.key)} icon={o.icon} title={o.title}>
             {o.text}
           </Option>
         ))}
@@ -391,7 +404,8 @@ export default function Notebook() {
                     />
                   </div>
                   <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-bold tabular-nums shadow-sm">
-                    ⏱ {elapsed} 秒
+                    <UiIcon name="clock" size={13} className="mr-1 -mt-0.5" />
+                    {elapsed} 秒
                   </span>
                 </div>
               )}
@@ -403,14 +417,16 @@ export default function Notebook() {
                   <p className="mt-5 max-w-xl text-lg leading-[2rem]">{notebook.welcome}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {(['protein', 'fiber', 'classic', 'dual'] as Need[]).map((k) => (
-                      <span key={k} className="rounded-full bg-white px-3 py-1 text-sm font-bold shadow-sm">
-                        {personalities[k].emoji} {personalities[k].name}
+                      <span key={k} className="inline-flex items-center gap-1.5 rounded-full bg-white py-1 pr-3 pl-1.5 text-sm font-bold shadow-sm">
+                        <Illus name={personalities[k].icon} size={22} />
+                        {personalities[k].name}
                       </span>
                     ))}
                   </div>
-                  <p className="mt-2 text-sm text-ink-soft">寫完順便測出你是哪一種飲控人格 👆</p>
+                  <p className="mt-2 text-sm text-ink-soft">寫完順便測出你是哪一種飲控人格。</p>
                   <Button className="mt-8" onClick={() => go(1)} disabled={!catalog}>
-                    開始寫筆記 →
+                    開始寫筆記
+                    <UiIcon name="arrowRight" size={17} />
                   </Button>
                   {catalogError && (
                     <p className="mt-4 text-sm text-accent">
@@ -436,10 +452,21 @@ export default function Notebook() {
                       onClick={() => go(step - 1)}
                       className="rounded-full px-4 py-2 font-bold text-ink-soft hover:bg-oat-100"
                     >
-                      ← 上一題
+                      <UiIcon name="arrowLeft" size={16} className="mr-1 -mt-0.5" />
+                      上一題
                     </button>
                     <Button onClick={() => go(step + 1)} disabled={!canNext}>
-                      {step === 6 || (step === 5 && skipQ6) ? '✨ 幫我配一盒' : '下一題 →'}
+                      {step === 6 || (step === 5 && skipQ6) ? (
+                        <>
+                          <UiIcon name="sparkle" size={17} />
+                          幫我配一盒
+                        </>
+                      ) : (
+                        <>
+                          下一題
+                          <UiIcon name="arrowRight" size={17} />
+                        </>
+                      )}
                     </Button>
                   </div>
                 </div>
@@ -464,7 +491,9 @@ export default function Notebook() {
                   {error && (
                     <div className="grid min-h-[20rem] place-items-center text-center">
                       <div>
-                        <p className="text-4xl">🙈</p>
+                        <span className="mx-auto grid size-16 place-items-center rounded-full bg-accent/10 text-accent">
+                          <UiIcon name="alert" size={30} strokeWidth={1.8} />
+                        </span>
                         <p className="mt-3 max-w-md font-bold">{error}</p>
                         <div className="mt-5 flex justify-center gap-3">
                           <Button onClick={() => setStep(3)} variant="ghost">
