@@ -1,6 +1,6 @@
 # OatNote 專案總覽（給下一次對話快速接手用）
 
-> 最後更新：2026-12-09（最新 commit `bf406a5`）。每完成一段工作，請更新「進度紀錄」與「待辦」。
+> 最後更新：2026-12-12（最新 commit `596d0cb`）。每完成一段工作，請更新「進度紀錄」與「待辦」。
 
 ## 這是什麼
 
@@ -77,6 +77,7 @@ backend/
 | 2026-12-09 | 完成互動品牌網站全部區塊 + 智慧配對 API |
 | 2026-12-09 | 換 favicon、完整 title 與 OG/social meta |
 | 2026-12-09 | 修手機版包裝袋與 Hero 數字卡溢出；前端網址改為 oatnote.up.railway.app |
+| 2026-12-12 | 換新電腦（無管理員權限）：Git、Node.js v26.15.0 皆裝在使用者目錄（`%LOCALAPPDATA%\Programs\`）；重建 `backend/.venv`、`npm ci`；typecheck／lint／build 全過 |
 
 ## 待辦 / 尚未做
 
