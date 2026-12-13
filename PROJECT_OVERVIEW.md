@@ -47,7 +47,7 @@ frontend/
       Engine.tsx          #engine    四道規則 + 三種裝盒
       Feedback.tsx        #feedback  標最愛＋3 滑桿 → POST /api/feedback → 下個月的盒子（沒寫筆記時用「小美」示範盒）
       Packaging.tsx       #box       雙層包裝（產品照）+ 撕貼紙互動
-      Plans.tsx           #plans     2 方案 + 單盒毛利結構（可展開）
+      Plans.tsx           #plans     2 方案 + 方案福利
       Launch.tsx          #launch    三階段上市、快閃站倒數、折扣碼複製、LINE 推播示意
       About.tsx           #about     使命願景定位、4 價值、語氣切換；同檔 export Footer
 backend/
@@ -108,6 +108,7 @@ backend/
 | 2026-12-12 | 裝置展示改細邊框＋鋁框、整列壓扁（筆電 16:9、平板/手機視窗變矮）、文案改投資人導向；裝盒示意與小袋子提高對比；頁尾移除兩行說明 |
 | 2026-12-12 | 依企劃書修正：拿掉「在地風味」說法（蔓越莓非台灣產）；移除 Tone of Voice 區塊與 LINE 推播示意（改成折扣碼＋輕體驗盒優惠卡）；小袋子重畫成大袋同款縮小版 |
 | 2026-12-12 | WHY NOW 市場區塊改成四張互動圖卡（MarketPanel.tsx），深色底配色（珊瑚 #d9734d／青綠 #3fa585／薰衣草 #a77fd0）已用 dataviz validator 驗證 |
+| 2026-12-13 | 回饋改為網站上完成評分（拿掉 LINE 說法）；移除方案區的單盒毛利結構；插畫貼紙說明刪去「對照本月組合、收集彩蛋貼紙」 |
 
 ## 待辦 / 尚未做
 

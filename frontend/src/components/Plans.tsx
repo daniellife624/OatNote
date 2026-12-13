@@ -1,13 +1,8 @@
-import { useState } from 'react'
-import { planPerks, plans, unitEconomics } from '../content'
+import { planPerks, plans } from '../content'
 import { UiIcon } from './icons'
 import { Reveal, Section } from './ui'
 
 export default function Plans() {
-  const [showMath, setShowMath] = useState(false)
-  const [hover, setHover] = useState<number | null>(null)
-  const total = unitEconomics.price
-
   return (
     <Section
       id="plans"
@@ -67,65 +62,6 @@ export default function Plans() {
         </ul>
       </Reveal>
 
-      <Reveal className="mt-10">
-        <div className="rounded-[2rem] border-2 border-dashed border-oat-300 p-6 sm:p-8">
-          <button
-            type="button"
-            onClick={() => setShowMath((v) => !v)}
-            aria-expanded={showMath}
-            className="flex w-full items-center justify-between gap-3 text-left"
-          >
-            <span>
-              <span className="block text-lg font-black">一盒 $960 的錢都去哪了？</span>
-              <span className="text-sm text-ink-soft">給合作夥伴看的單盒毛利結構</span>
-            </span>
-            <span className={`grid size-9 shrink-0 place-items-center rounded-full bg-ink text-oat-50 transition ${showMath ? 'rotate-45' : ''}`}>
-              +
-            </span>
-          </button>
-          {showMath && (
-            <div className="animate-pop mt-6">
-              <div className="flex h-12 w-full overflow-hidden rounded-xl" role="img" aria-label="單盒售價結構">
-                {unitEconomics.parts.map((part, i) => (
-                  <div
-                    key={part.label}
-                    onMouseEnter={() => setHover(i)}
-                    onMouseLeave={() => setHover(null)}
-                    className="relative border-r-2 border-oat-50 transition-opacity last:border-r-0"
-                    style={{
-                      width: `${(part.value / total) * 100}%`,
-                      background: part.tone === 'profit' ? 'var(--color-brand)' : ['#d9c29f', '#c9ad84', '#b8996d'][i],
-                      opacity: hover === null || hover === i ? 1 : 0.5,
-                    }}
-                  />
-                ))}
-              </div>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-4">
-                {unitEconomics.parts.map((part, i) => (
-                  <li
-                    key={part.label}
-                    onMouseEnter={() => setHover(i)}
-                    onMouseLeave={() => setHover(null)}
-                    className={`rounded-xl p-3 transition ${hover === i ? 'bg-white shadow-sm' : ''}`}
-                  >
-                    <span className="flex items-center gap-2 text-sm text-ink-soft">
-                      <span
-                        className="size-3 rounded-sm"
-                        style={{ background: part.tone === 'profit' ? 'var(--color-brand)' : ['#d9c29f', '#c9ad84', '#b8996d'][i] }}
-                      />
-                      {part.label}
-                    </span>
-                    <span className="font-display text-2xl font-extrabold">${part.value}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-                毛利率 <b className="text-ink">{unitEconomics.margin}</b>（售價 $960 − 生產成本 $435）。{unitEconomics.note}
-              </p>
-            </div>
-          )}
-        </div>
-      </Reveal>
     </Section>
   )
 }

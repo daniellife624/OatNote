@@ -413,7 +413,7 @@ export const engineRules = [
     no: '04',
     title: '回饋閉環微調',
     en: 'Memory Loop',
-    desc: '開箱後掃 QR Code 在 LINE 3 秒評分：最愛口味下期倍增成 8 包，太甜就換低甜組合，容易餓就加高飽足組合。',
+    desc: '開箱後掃 QR Code 在網站上 3 秒評分：最愛口味下期倍增成 8 包，太甜就換低甜組合，容易餓就加高飽足組合。',
   },
 ]
 
@@ -444,7 +444,7 @@ export const boxModes = [
 // ── 回饋 ───────────────────────────────────────────────────
 export const feedbackCopy = {
   intro:
-    '開箱後掃描盒內 QR Code，在 LINE 滑一滑就完成評分。最愛口味下期直接倍增，甜度、脆度、飽足感的回饋會累積起來，次季自動微調配方。',
+    '開箱後掃描盒內 QR Code，在網站上滑一滑就完成評分。最愛口味下期直接倍增，甜度、脆度、飽足感的回饋會累積起來，次季自動微調配方。',
   sliders: [
     { key: 'sweet', label: '甜度', ends: ['太淡', '太甜'] },
     { key: 'crunch', label: '脆度', ends: ['想更酥鬆', '想更脆'] },
@@ -480,7 +480,7 @@ export const packaging = [
     layer: '第二層｜盒裝開箱儀式層',
     sub: '每月配送 1 次',
     carrier: '設計款牛皮訂閱外盒＋插畫貼紙',
-    desc: '把省下的單包彩印預算，集中投入每月隨盒附贈的插畫貼紙：對照本月組合、收集 5 款驚喜池的彩蛋貼紙，開箱就想拍照分享。',
+    desc: '把省下的單包彩印預算，集中投入每月隨盒附贈的插畫貼紙，開箱就想拍照分享。',
     image: '/images/box.webp',
     alt: '牛皮訂閱外盒裝滿 20 包隨手包，旁邊是三色袋與 10 款風味貼紙',
   },
@@ -515,19 +515,6 @@ export const planPerks = [
   '單包 40–60 元，落在早餐無痛預算帶',
   '常溫宅配／超商取貨免運',
 ]
-
-// 20 包標準月訂盒（$960）的單盒結構
-export const unitEconomics = {
-  price: 960,
-  parts: [
-    { label: '食材與內包裝', value: 390, tone: 'cost' },
-    { label: '外盒與插畫貼紙', value: 45, tone: 'cost' },
-    { label: '物流與金流', value: 75, tone: 'cost' },
-    { label: '單盒淨貢獻', value: 450, tone: 'profit' },
-  ],
-  margin: '54.7%',
-  note: 'DTC 官網與 LINE 直銷，省下實體通路 30–40% 抽成；三色公版袋＋標籤機貼紙壓低包材成本。',
-}
 
 // ── 上市活動 ────────────────────────────────────────────────
 export const launch = {
