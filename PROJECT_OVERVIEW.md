@@ -21,6 +21,7 @@
 frontend/
   index.html              # title、description、OG meta（og:image = /og.jpg）、字型（Noto Sans/Serif TC、Fraunces）
   public/og.jpg           # 社群分享圖 1200×630
+  public/apple-touch-icon.png  # iPhone 加到主畫面的圖示 180×180（米色底 #fbf7f0、商標佔 60% 高）；主畫面名稱寫在 index.html 的 apple-mobile-web-app-title
   public/images/          # logo-mark(.png/.webp 透明商標，也是 favicon)、logo-full、product、box、stickers/<配料id>.webp
   src/
     App.tsx               # 區塊順序 = 頁面由上到下
@@ -109,6 +110,7 @@ backend/
 | 2026-12-12 | 依企劃書修正：拿掉「在地風味」說法（蔓越莓非台灣產）；移除 Tone of Voice 區塊與 LINE 推播示意（改成折扣碼＋輕體驗盒優惠卡）；小袋子重畫成大袋同款縮小版 |
 | 2026-12-12 | WHY NOW 市場區塊改成四張互動圖卡（MarketPanel.tsx），深色底配色（珊瑚 #d9734d／青綠 #3fa585／薰衣草 #a77fd0）已用 dataviz validator 驗證 |
 | 2026-12-13 | 回饋改為網站上完成評分（拿掉 LINE 說法）；移除方案區的單盒毛利結構；插畫貼紙說明刪去「對照本月組合、收集彩蛋貼紙」 |
+| 2026-12-14 | iPhone 加到主畫面：新增米色底 apple-touch-icon、名稱「脆脆念 OatNote」 |
 
 ## 待辦 / 尚未做
 
