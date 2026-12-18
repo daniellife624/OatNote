@@ -1,6 +1,6 @@
 # OatNote 專案總覽（給下一次對話快速接手用）
 
-> 最後更新：2026-12-12。每完成一段工作，請更新「進度紀錄」與「待辦」。最新 commit 請看 `git log`。
+> 最後更新：2026-12-18。每完成一段工作，請更新「進度紀錄」與「待辦」。最新 commit 請看 `git log`。
 
 ## 這是什麼
 
@@ -30,7 +30,7 @@ frontend/
     store.ts / BoxProvider.tsx  # 共用 context：飲食筆記配出的那一盒（回饋區要用）
     theme.ts              # 三色袋 Tailwind class、色碼、tint()
     index.css             # Tailwind @theme：oat/ink/brand/accent、三色袋色、動畫 keyframes、paper-lines、grain
-    hooks/useInView.ts / useCountUp.ts / useCatalog.ts（目錄＋pairInfo 查兩配料合不合）
+    hooks/useInView.ts / useCountUp.ts / useMediaQuery.ts / useCatalog.ts（目錄＋pairInfo 查兩配料合不合）
     components/
       ui.tsx              # Section、Reveal、Chip、Button、Sticker、PairStickers、Pouch（CSS 袋子）、Confetti、BaseTag
       icons.tsx           # 全站 SVG 圖示：Illus、UiIcon、Face（取代 emoji）
@@ -49,8 +49,8 @@ frontend/
       Feedback.tsx        #feedback  標最愛＋3 滑桿 → POST /api/feedback → 下個月的盒子（沒寫筆記時用「小美」示範盒）
       Packaging.tsx       #box       雙層包裝（產品照）+ 撕貼紙互動
       Plans.tsx           #plans     2 方案 + 方案福利
-      Launch.tsx          #launch    三階段上市、快閃站倒數、折扣碼複製、LINE 推播示意
-      About.tsx           #about     使命願景定位、4 價值、語氣切換；同檔 export Footer
+      Launch.tsx          #launch    三階段上市、快閃站倒數、折扣碼複製＋輕體驗盒優惠卡
+      About.tsx           #about     使命願景定位、4 價值；同檔 export Footer
 backend/
   railway.json            # 啟動指令 + 健康檢查 /api/health
   app/main.py             # FastAPI、CORS（ALLOWED_ORIGINS）
@@ -92,7 +92,9 @@ backend/
 - lint 要保持 0 warning（oxlint 會抓 setState-in-effect、render 中呼叫 Math.random/Date）。
 - 驗證：`cd frontend && npm run typecheck && npm run lint && npm run build`；`cd backend && .venv/Scripts/python -m pytest`。
 - Git：push 前一定先問使用者；commit 不加任何 AI 署名（也不要 Co-Authored-By）。
-- 本機環境（無管理員權限的電腦）：Git、Node.js 裝在 `%LOCALAPPDATA%\Programs\`；Bash 裡若找不到 node，`export PATH="$PATH:/c/Users/2611094/AppData/Local/Programs/nodejs"`。
+- 本機環境有兩台電腦，換機後先 `git pull`，再 `npm ci`、`pip install -r requirements-dev.txt`：
+  - 公司電腦（無管理員權限，使用者 2611094）：Git、Node.js v26 裝在 `%LOCALAPPDATA%\Programs\`；Bash 裡若找不到 node，`export PATH="$PATH:/c/Users/2611094/AppData/Local/Programs/nodejs"`。
+  - 家用電腦（使用者 user）：Node.js v24 在 `C:\Program Files\nodejs`、Python 3.12 在使用者目錄，直接可用。
 
 ## 進度紀錄
 
@@ -111,10 +113,11 @@ backend/
 | 2026-12-12 | WHY NOW 市場區塊改成四張互動圖卡（MarketPanel.tsx），深色底配色（珊瑚 #d9734d／青綠 #3fa585／薰衣草 #a77fd0）已用 dataviz validator 驗證 |
 | 2026-12-13 | 回饋改為網站上完成評分（拿掉 LINE 說法）；移除方案區的單盒毛利結構；插畫貼紙說明刪去「對照本月組合、收集彩蛋貼紙」 |
 | 2026-12-14 | iPhone 加到主畫面：新增米色底 apple-touch-icon、名稱「脆脆念 OatNote」 |
+| 2026-12-18 | 家用電腦同步到最新（pull 9 個 commit、補裝 pytest、`npm ci`）；pytest 13 passed，typecheck／lint／build 通過；公司電腦 `git status` 確認乾淨，之後主要在家用電腦開發；總覽修正與程式碼不符處 |
 
 ## 待辦 / 尚未做
 
 - [ ] 自訂網域（已延後）：前端用根網域、後端用 `api.` 子網域，更新 `ALLOWED_ORIGINS` 與 `VITE_API_URL` 後重新部署前端
 - [ ] 配對資料換成實際產品規格（目前為企劃示意）
-- [ ] 回饋只算「下個月的盒子」，沒有儲存使用者資料（無資料庫）；LINE QR Code 綁定未實作
-- [ ] 上市活動的折扣碼、LINE 推播是文案示意，未串金流／LINE
+- [ ] 回饋只算「下個月的盒子」，沒有儲存使用者資料（無資料庫）
+- [ ] 上市活動的折扣碼、LINE 官方帳號領取是文案示意，未串金流／LINE
